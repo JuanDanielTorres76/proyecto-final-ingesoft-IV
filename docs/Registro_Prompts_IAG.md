@@ -6,3 +6,4 @@ Herramienta: Claude (Anthropic), usado como apoyo de análisis, planeación y re
 |---|---|---|---|---|
 | 1 | Planeación | Entender el enunciado y la rúbrica del proyecto final y planificarlo en fases | Plan de trabajo por fases y riesgos | Se adoptó el plan de 7 pasos |
 | 2 | Fase 1 | Revisar el CUC y el Deployment del Parcial 2 y encontrar oportunidades de mejora | Lista de mejoras en CUC, Deployment y escenarios QAW | Pendiente de aplicar en Visual Paradigm |
+| 3 | Fase 1 | Revisión crítica del CUC corregido en Visual Paradigm, paso a paso | Detectar errores de notación (estereotipos, extend/include, generalización) y casos de uso faltantes | El equipo aplicó los cambios en el modelo; la IA solo revisó capturas |
