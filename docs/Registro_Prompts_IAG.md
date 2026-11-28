@@ -1,0 +1,8 @@
+# Anexo IAG (Nivel 3) · Registro de prompts
+
+Herramienta: Claude (Anthropic), usado como apoyo de análisis, planeación y revisión. Las decisiones de arquitectura y la implementación fueron validadas por el equipo.
+
+| # | Fase | Prompt (resumen) | Para qué se usó | Qué se hizo con la respuesta |
+|---|---|---|---|---|
+| 1 | Planeación | Entender el enunciado y la rúbrica del proyecto final y planificarlo en fases | Plan de trabajo por fases y riesgos | Se adoptó el plan de 7 pasos |
+| 2 | Fase 1 | Revisar el CUC y el Deployment del Parcial 2 y encontrar oportunidades de mejora | Lista de mejoras en CUC, Deployment y escenarios QAW | Pendiente de aplicar en Visual Paradigm |
