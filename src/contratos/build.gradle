@@ -1,0 +1,18 @@
+apply plugin: 'java-library'
+
+def sliceDir = file('slice')
+def generatedDir = layout.buildDirectory.dir('generated-src/slice')
+
+tasks.register('slice2java', Exec) {
+    inputs.dir sliceDir
+    outputs.dir generatedDir
+    doFirst { generatedDir.get().asFile.mkdirs() }
+    commandLine(['slice2java', '--output-dir', generatedDir.get().asFile.path] + fileTree(sliceDir).include('*.ice').files.collect { it.path }.sort())
+}
+
+sourceSets.main.java.srcDir generatedDir
+compileJava.dependsOn 'slice2java'
+
+dependencies {
+    api files(rootProject.file('lib/ice-3.7.11.jar'))
+}

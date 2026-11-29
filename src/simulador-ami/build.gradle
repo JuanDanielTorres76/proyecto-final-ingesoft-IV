@@ -1,0 +1,21 @@
+apply plugin: 'application'
+
+dependencies {
+    implementation project(':contratos')
+}
+
+application {
+    mainClass = 'co.edu.icesi.smartgrid.simulador.SimuladorAMI'
+}
+
+tasks.register('fatJar', Jar) {
+    archiveFileName = 'simulador-ami.jar'
+    destinationDirectory = rootProject.layout.buildDirectory.dir('jars')
+    manifest { attributes 'Main-Class': application.mainClass.get() }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from sourceSets.main.output
+    dependsOn configurations.runtimeClasspath
+    from { configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) } }
+}
+
+build.dependsOn 'fatJar'

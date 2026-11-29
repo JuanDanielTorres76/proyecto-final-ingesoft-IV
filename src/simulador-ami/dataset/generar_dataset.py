@@ -1,17 +1,3 @@
-"""
-Generador del dataset histórico simulado (1 año) del sector piloto Smart Grid AMI.
-
-Produce la topología (circuitos, transformadores con su macromedidor, medidores
-inteligentes) y las lecturas diarias de un año con la estructura del datagrama R12:
-meter_id, transformer_id, timestamp, voltage_rms, active_power, cumulative_kwh, event_code.
-
-Incluye pérdidas técnicas, hurto continuo, conexiones ilegales, fraude intermitente,
-cortes de circuito (Last Gasp), sobrecargas, caídas de tensión, alarmas de tamper falsas
-y lecturas faltantes por fallas de comunicación. El archivo verdad_terreno.csv registra
-qué se inyectó, para medir la precisión de la detección; los algoritmos no lo leen.
-
-Uso: python generar_dataset.py [carpeta_salida]   (semilla fija: resultados reproducibles)
-"""
 import sys, os
 import numpy as np
 import pandas as pd
@@ -24,8 +10,7 @@ os.makedirs(OUT, exist_ok=True)
 
 EV_NORMAL, EV_SOBRECARGA, EV_CAIDA_TENSION, EV_LAST_GASP, EV_TAMPER, EV_RESTABLECIDO = 0, 1, 2, 3, 4, 5
 
-# ---------------------------------------------------------------- topología
-CIRCUITOS = [  # nombre, subestación, lat, lon, estrato dominante, % comercial, % industrial
+CIRCUITOS = [
     ("Ciudad Jardín", "SE Pance", 3.3570, -76.5370, 6, 0.06, 0.00),
     ("San Fernando", "SE San Fernando", 3.4320, -76.5440, 4, 0.18, 0.00),
     ("Granada", "SE Centro", 3.4580, -76.5330, 5, 0.30, 0.00),
@@ -35,7 +20,7 @@ CIRCUITOS = [  # nombre, subestación, lat, lon, estrato dominante, % comercial,
     ("El Ingenio", "SE Valle del Lili", 3.3870, -76.5260, 4, 0.10, 0.00),
     ("Alameda", "SE Centro", 3.4440, -76.5390, 3, 0.25, 0.03),
 ]
-TRAFOS_POR_CIRCUITO = [10, 9, 11, 10, 11, 9, 10, 10]          # 80 transformadores
+TRAFOS_POR_CIRCUITO = [10, 9, 11, 10, 11, 9, 10, 10]
 KVA = np.array([25, 37.5, 50, 75, 112.5])
 KVA_P = np.array([0.15, 0.25, 0.30, 0.20, 0.10])
 MEDIDORES_POR_KVA = {25: (12, 18), 37.5: (16, 24), 50: (20, 30), 75: (26, 38), 112.5: (32, 46)}
@@ -71,16 +56,15 @@ m_t = meds.transformer_id.map(t_idx).to_numpy()
 c_idx = {c: i for i, c in enumerate(circ.circuit_id)}
 m_c = meds.circuit_id.map(c_idx).to_numpy()
 
-# ---------------------------------------------------------------- consumo real diario (kWh)
-BASE_RES = {1: 3.6, 2: 4.6, 3: 5.6, 4: 7.0, 5: 9.0, 6: 12.5}   # kWh/día por estrato (Cali)
+BASE_RES = {1: 3.6, 2: 4.6, 3: 5.6, 4: 7.0, 5: 9.0, 6: 12.5}
 base = np.array([
     BASE_RES[int(r.estrato)] if r.tipo_cliente == "residencial"
     else (rng.uniform(18, 45) if r.tipo_cliente == "comercial" else rng.uniform(120, 320))
     for r in meds.itertuples()])
-base *= rng.lognormal(0, 0.25, NM)                                # diferencias entre hogares
+base *= rng.lognormal(0, 0.25, NM)
 doy = np.arange(ND)
-estacional = 1 + 0.07 * np.sin(2 * np.pi * (doy - 170) / 365)    # meses más cálidos
-estacional += np.where(dias.month == 12, 0.10, 0)                 # temporada decembrina
+estacional = 1 + 0.07 * np.sin(2 * np.pi * (doy - 170) / 365)
+estacional += np.where(dias.month == 12, 0.10, 0)
 dow = np.asarray(dias.dayofweek)
 tipo = meds.tipo_cliente.to_numpy()
 semana = np.ones((NM, ND))
@@ -95,7 +79,6 @@ real = base[:, None] * estacional[None, :] * semana * rng.lognormal(0, 0.12, (NM
 ev = np.zeros((NM, ND), dtype=np.int8)
 volt_nom = np.where(tipo == "industrial", 220.0, 120.0)
 
-# ---------------------------------------------------------------- cortes de circuito (Last Gasp)
 verdad = []
 for _ in range(9):
     c = rng.integers(0, len(circ)); d = rng.integers(0, ND - 1); horas = rng.uniform(1.5, 9)
@@ -107,29 +90,28 @@ for _ in range(9):
                        meter_ids="", fecha_inicio=str(dias[d].date()), fecha_fin=str(dias[d].date()),
                        detalle=f"Corte de {horas:.1f} h: Last Gasp de {sel.sum()} medidores"))
 
-# ---------------------------------------------------------------- pérdidas no técnicas
 registrado = real.copy()
 ilegal = np.zeros((NT, ND))
 cand = rng.permutation(NT)
 hurto, conexion, intermit = cand[:9], cand[9:13], cand[13:15]
-for ti in hurto:                                   # bypass parcial de varios medidores
+for ti in hurto:
     ms = np.where(m_t == ti)[0]
     fr = rng.choice(ms, size=max(2, int(len(ms) * rng.uniform(0.12, 0.30))), replace=False)
     d0 = rng.integers(20, 200)
     for m in fr:
         dm = d0 + rng.integers(0, 40)
         registrado[m, dm:] *= rng.uniform(0.30, 0.60)
-        ev[m, dm] = EV_TAMPER if rng.random() < 0.6 else ev[m, dm]   # no todo bypass dispara tamper
+        ev[m, dm] = EV_TAMPER if rng.random() < 0.6 else ev[m, dm]
     verdad.append(dict(tipo="hurto_continuo", circuit_id=trafos.circuit_id[ti], transformer_id=trafos.transformer_id[ti],
                        meter_ids=" ".join(meds.meter_id[fr]), fecha_inicio=str(dias[d0].date()), fecha_fin=str(dias[-1].date()),
                        detalle=f"Bypass parcial en {len(fr)} de {len(ms)} medidores"))
-for ti in conexion:                                # carga no medida conectada al trafo
+for ti in conexion:
     d0 = rng.integers(30, 250); kwh = rng.uniform(25, 70)
     ilegal[ti, d0:] = kwh * rng.lognormal(0, 0.15, ND - d0)
     verdad.append(dict(tipo="conexion_ilegal", circuit_id=trafos.circuit_id[ti], transformer_id=trafos.transformer_id[ti],
                        meter_ids="", fecha_inicio=str(dias[d0].date()), fecha_fin=str(dias[-1].date()),
                        detalle=f"Carga no medida de ~{kwh:.0f} kWh/día"))
-for ti in intermit:                                # fraude solo en algunos meses
+for ti in intermit:
     ms = np.where(m_t == ti)[0]; fr = rng.choice(ms, size=max(2, len(ms) // 5), replace=False)
     meses = sorted(rng.choice(np.arange(1, 13), size=3, replace=False))
     mask = np.asarray(dias.month.isin(meses))
@@ -138,22 +120,18 @@ for ti in intermit:                                # fraude solo en algunos mese
                        meter_ids=" ".join(meds.meter_id[fr]), fecha_inicio=f"meses {','.join(map(str, meses))}",
                        fecha_fin="", detalle=f"Subregistro en {len(fr)} medidores solo esos meses"))
 
-# alarmas de tamper falsas (golpes, mantenimiento) para que la detección no sea trivial
 falsas = rng.random((NM, ND)) < 0.0004
 ev[falsas & (ev == 0)] = EV_TAMPER
 
-# ---------------------------------------------------------------- caídas de tensión puntuales
 sags = (rng.random((NM, ND)) < 0.003) & (ev == 0)
 ev[sags] = EV_CAIDA_TENSION
 
-# ---------------------------------------------------------------- macromedidores
 real_trafo = np.zeros((NT, ND)); np.add.at(real_trafo, m_t, real)
 perd_tec = rng.uniform(0.025, 0.05, NT)[:, None] * rng.lognormal(0, 0.05, (NT, ND))
 macro = (real_trafo + ilegal) * (1 + perd_tec)
-# kW pico estimado: carga media x factor de pico; la sobrecarga aparece en días de alta demanda
+
 pico = macro / 24 * rng.uniform(1.5, 2.1, (NT, ND))
-# Cada trafo queda dimensionado para su carga real (tamaño comercial inmediatamente superior);
-# 8 trafos quedan subdimensionados por el crecimiento de la carga y se sobrecargan con frecuencia.
+
 cap_ajuste = np.quantile(pico, 0.985, axis=1)
 sub = rng.choice(NT, size=8, replace=False)
 cap_ajuste[sub] = np.quantile(pico[sub], 0.88, axis=1)
@@ -174,19 +152,17 @@ for v in verdad:
         d = dias.get_loc(pd.Timestamp(v["fecha_inicio"]))
         ev_macro[(trafos.circuit_id == v["circuit_id"]).to_numpy(), d] = EV_LAST_GASP
 
-# ---------------------------------------------------------------- lecturas faltantes (comunicaciones)
 falta = rng.random((NM, ND)) < 0.006
-falta[ev == EV_LAST_GASP] = False                                       # Last Gasp siempre llega (Reliable Messaging)
+falta[ev == EV_LAST_GASP] = False
 falta_macro = rng.random((NT, ND)) < 0.002
-# La lectura que abre cada mes (00:0x del día 1) siempre se conserva: el balance mensual la usa como corte.
+
 corte = np.asarray((dias + pd.Timedelta(days=1)).day == 1)
 falta[:, corte] = False; falta_macro[:, corte] = False
 
-# ---------------------------------------------------------------- construcción de datagramas
 def datagramas(ids, trafo_ids, kwh_dia, eventos, vnom, faltantes, inicial):
     n, nd = kwh_dia.shape
     acum = inicial[:, None] + np.cumsum(kwh_dia, axis=1)
-    seg = rng.integers(0, 600, (n, nd))                                  # jitter de hasta 10 min tras medianoche
+    seg = rng.integers(0, 600, (n, nd))
     ts = (dias.values[None, :] + np.timedelta64(1, "D") + seg.astype("timedelta64[s]"))
     volt = vnom[:, None] * rng.normal(1, 0.012, (n, nd))
     volt = np.where(eventos == EV_CAIDA_TENSION, vnom[:, None] * rng.uniform(0.82, 0.90, (n, nd)), volt)
@@ -208,7 +184,6 @@ lect = datagramas(meds.meter_id, meds.transformer_id, registrado, ev, volt_nom, 
 lect_mac = datagramas(trafos.macromedidor_id, trafos.transformer_id, macro, ev_macro,
                       np.full(NT, 13200.0), falta_macro, rng.uniform(1e5, 9e5, NT))
 
-# ---------------------------------------------------------------- escritura
 circ.to_csv(f"{OUT}/circuitos.csv", index=False)
 trafos.to_csv(f"{OUT}/transformadores.csv", index=False)
 meds.to_csv(f"{OUT}/medidores.csv", index=False)
@@ -216,7 +191,6 @@ lect.sort_values(["timestamp", "meter_id"]).to_csv(f"{OUT}/lecturas_medidores_{Y
 lect_mac.sort_values(["timestamp", "meter_id"]).to_csv(f"{OUT}/lecturas_macromedidores_{YEAR}.csv", index=False)
 pd.DataFrame(verdad).to_csv(f"{OUT}/verdad_terreno.csv", index=False)
 
-# referencia: % de pérdidas mensual esperado por transformador (para validar implementaciones)
 mes = np.asarray(dias.month)
 reg_t = np.zeros((NT, ND)); np.add.at(reg_t, m_t, registrado)
 ref = []
@@ -228,8 +202,6 @@ for ti in range(NT):
                         perdida_kwh=round(em - es, 2), perdida_pct=round((em - es) / em * 100, 2)))
 pd.DataFrame(ref).to_csv(f"{OUT}/referencia_balance_mensual.csv", index=False)
 
-# Copia para abrir en Excel con configuración regional de Colombia: separador ";" y coma decimal.
-# Los CSV de arriba (coma y punto) son los que leen el simulador, el monolito y la arquitectura distribuida.
 os.makedirs(f"{OUT}/excel", exist_ok=True)
 for nombre in ["circuitos", "transformadores", "medidores", f"lecturas_medidores_{YEAR}",
                f"lecturas_macromedidores_{YEAR}", "referencia_balance_mensual", "verdad_terreno"]:

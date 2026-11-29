@@ -1,15 +1,11 @@
-# Sistema
 .DS_Store
 
-# Visual Paradigm (respaldos)
 *.vpp.bak_*
 *.vpp.lck
 
-# Dataset anual (pesado, se carga aparte; ver README)
 datos/*
 !datos/.gitkeep
 
-# Entornos y compilados
 node_modules/
 __pycache__/
 *.pyc
@@ -19,5 +15,7 @@ build/
 *.class
 .env
 
-# Archivos temporales de Office
 ~$*
+
+.gradle/
+resultados/

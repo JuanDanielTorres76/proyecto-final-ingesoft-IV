@@ -1,0 +1,5 @@
+rootProject.name = 'smartgrid-ami'
+
+include 'contratos', 'simulador-ami'
+project(':contratos').projectDir = file('src/contratos')
+project(':simulador-ami').projectDir = file('src/simulador-ami')
