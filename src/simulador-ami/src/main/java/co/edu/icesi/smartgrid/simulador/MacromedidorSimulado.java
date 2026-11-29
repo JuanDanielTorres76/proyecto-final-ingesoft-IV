@@ -17,8 +17,11 @@ public final class MacromedidorSimulado extends DispositivoSimulado {
         this.acumuladoKwh = 100_000 + aleatorio.nextDouble() * 800_000;
     }
 
-    public void asociar(List<SmartMeterSimulado> medidoresDelTrafo) {
+    private double escala = 1;
+
+    public void asociar(List<SmartMeterSimulado> medidoresDelTrafo, int medidoresOriginales) {
         this.medidores = List.copyOf(medidoresDelTrafo);
+        this.escala = medidoresOriginales > 0 ? Math.max(1.0, (double) medidores.size() / medidoresOriginales) : 1.0;
     }
 
     @Override
@@ -31,7 +34,7 @@ public final class MacromedidorSimulado extends DispositivoSimulado {
             suma += m.ultimaPotenciaKw();
         }
         double potencia = suma * perdidaTecnica;
-        int evento = eventoForzado != EV_NORMAL ? eventoForzado : (potencia > capacidadKw ? EV_SOBRECARGA : EV_NORMAL);
+        int evento = eventoForzado != EV_NORMAL ? eventoForzado : (potencia / escala > capacidadKw ? EV_SOBRECARGA : EV_NORMAL);
         return construir(ahoraMs, 13200 * (1 + aleatorio.nextGaussian() * 0.008), potencia, periodoMs, evento);
     }
 }

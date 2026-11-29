@@ -4,7 +4,9 @@ import pandas as pd
 
 SEED = 2026
 YEAR = 2025
-OUT = sys.argv[1] if len(sys.argv) > 1 else "datos"
+ESCALA = int(sys.argv[sys.argv.index("--escala") + 1]) if "--escala" in sys.argv else 1
+posicionales = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith("--") and sys.argv[i - 1] != "--escala"]
+OUT = posicionales[0] if posicionales else ("datos" if ESCALA == 1 else f"datos/escala-{ESCALA}")
 rng = np.random.default_rng(SEED)
 os.makedirs(OUT, exist_ok=True)
 
@@ -38,7 +40,7 @@ for ci, (nom, se, lat, lon, estr, pcom, pind) in enumerate(CIRCUITOS, 1):
                                macromedidor_id=f"MAC-{tid}", latitud=round(tlat, 6), longitud=round(tlon, 6),
                                fecha_instalacion=f"{rng.integers(2008, 2023)}-{rng.integers(1, 13):02d}-01"))
         lo, hi = MEDIDORES_POR_KVA[kva]
-        for m in range(rng.integers(lo, hi + 1)):
+        for m in range(rng.integers(lo * ESCALA, hi * ESCALA + 1)):
             r = rng.random()
             tipo = "industrial" if r < pind else ("comercial" if r < pind + pcom else "residencial")
             e = int(np.clip(estr + rng.choice([-1, 0, 0, 0, 1]), 1, 6)) if tipo == "residencial" else None
@@ -202,19 +204,20 @@ for ti in range(NT):
                         perdida_kwh=round(em - es, 2), perdida_pct=round((em - es) / em * 100, 2)))
 pd.DataFrame(ref).to_csv(f"{OUT}/referencia_balance_mensual.csv", index=False)
 
-os.makedirs(f"{OUT}/excel", exist_ok=True)
-for nombre in ["circuitos", "transformadores", "medidores", f"lecturas_medidores_{YEAR}",
-               f"lecturas_macromedidores_{YEAR}", "referencia_balance_mensual", "verdad_terreno"]:
-    pd.read_csv(f"{OUT}/{nombre}.csv", dtype=str, keep_default_na=False).to_csv(
-        f"{OUT}/excel/{nombre}.csv", sep=";", index=False, encoding="utf-8-sig")
-for nombre in ["transformadores", "medidores", f"lecturas_medidores_{YEAR}", f"lecturas_macromedidores_{YEAR}",
-               "referencia_balance_mensual", "circuitos"]:
-    f = f"{OUT}/excel/{nombre}.csv"
-    df = pd.read_csv(f, sep=";", dtype=str, keep_default_na=False, encoding="utf-8-sig")
-    for col in df.columns:
-        if col not in ("meter_id", "transformer_id", "circuit_id", "macromedidor_id", "timestamp", "fecha_instalacion"):
-            df[col] = df[col].str.replace(".", ",", regex=False)
-    df.to_csv(f, sep=";", index=False, encoding="utf-8-sig")
+if ESCALA == 1:
+    os.makedirs(f"{OUT}/excel", exist_ok=True)
+    for nombre in ["circuitos", "transformadores", "medidores", f"lecturas_medidores_{YEAR}",
+                   f"lecturas_macromedidores_{YEAR}", "referencia_balance_mensual", "verdad_terreno"]:
+        pd.read_csv(f"{OUT}/{nombre}.csv", dtype=str, keep_default_na=False).to_csv(
+            f"{OUT}/excel/{nombre}.csv", sep=";", index=False, encoding="utf-8-sig")
+    for nombre in ["transformadores", "medidores", f"lecturas_medidores_{YEAR}", f"lecturas_macromedidores_{YEAR}",
+                   "referencia_balance_mensual", "circuitos"]:
+        f = f"{OUT}/excel/{nombre}.csv"
+        df = pd.read_csv(f, sep=";", dtype=str, keep_default_na=False, encoding="utf-8-sig")
+        for col in df.columns:
+            if col not in ("meter_id", "transformer_id", "circuit_id", "macromedidor_id", "timestamp", "fecha_instalacion"):
+                df[col] = df[col].str.replace(".", ",", regex=False)
+        df.to_csv(f, sep=";", index=False, encoding="utf-8-sig")
 
 print(f"circuitos={len(circ)} transformadores={NT} medidores={NM}")
 print(f"lecturas medidores={len(lect):,} macromedidores={len(lect_mac):,}")

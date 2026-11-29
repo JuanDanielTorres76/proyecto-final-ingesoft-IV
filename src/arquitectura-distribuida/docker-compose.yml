@@ -1,0 +1,247 @@
+name: smartgrid-distribuida
+
+x-kafka: &kafka
+  image: apache/kafka:3.8.0
+  environment: &kafka-env
+    KAFKA_PROCESS_ROLES: broker,controller
+    KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka-1:9093,2@kafka-2:9093,3@kafka-3:9093
+    KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNO:PLAINTEXT,CONTROLLER:PLAINTEXT,EXTERNO:PLAINTEXT
+    KAFKA_INTER_BROKER_LISTENER_NAME: INTERNO
+    KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+    CLUSTER_ID: 4L6g3nShT-eMCtK--X86sw
+    KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+    KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 3
+    KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 2
+    KAFKA_DEFAULT_REPLICATION_FACTOR: 3
+    KAFKA_MIN_INSYNC_REPLICAS: 2
+    KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+    KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+    KAFKA_HEAP_OPTS: -Xmx512m -Xms512m
+
+x-app: &app
+  build: &app-build
+    context: ../..
+    dockerfile: src/arquitectura-distribuida/Dockerfile
+  restart: unless-stopped
+  environment: &app-env
+    KAFKA_BOOTSTRAP: kafka-1:9092,kafka-2:9092,kafka-3:9092
+    JDBC_URL: jdbc:postgresql://bd-primaria:5432/smartgrid
+
+services:
+  kafka-1:
+    <<: *kafka
+    hostname: kafka-1
+    ports:
+      - "29092:29092"
+    environment:
+      <<: *kafka-env
+      KAFKA_NODE_ID: 1
+      KAFKA_LISTENERS: INTERNO://:9092,CONTROLLER://:9093,EXTERNO://:29092
+      KAFKA_ADVERTISED_LISTENERS: INTERNO://kafka-1:9092,EXTERNO://localhost:29092
+
+  kafka-2:
+    <<: *kafka
+    hostname: kafka-2
+    ports:
+      - "29093:29093"
+    environment:
+      <<: *kafka-env
+      KAFKA_NODE_ID: 2
+      KAFKA_LISTENERS: INTERNO://:9092,CONTROLLER://:9093,EXTERNO://:29093
+      KAFKA_ADVERTISED_LISTENERS: INTERNO://kafka-2:9092,EXTERNO://localhost:29093
+
+  kafka-3:
+    <<: *kafka
+    hostname: kafka-3
+    ports:
+      - "29094:29094"
+    environment:
+      <<: *kafka-env
+      KAFKA_NODE_ID: 3
+      KAFKA_LISTENERS: INTERNO://:9092,CONTROLLER://:9093,EXTERNO://:29094
+      KAFKA_ADVERTISED_LISTENERS: INTERNO://kafka-3:9092,EXTERNO://localhost:29094
+
+  kafka-init:
+    image: apache/kafka:3.8.0
+    depends_on:
+      - kafka-1
+      - kafka-2
+      - kafka-3
+    volumes:
+      - ./infra/kafka/topics.conf:/topics.conf:ro
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        until /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka-1:9092 --list >/dev/null 2>&1; do echo "esperando Kafka"; sleep 2; done
+        while read topico particiones replicas isr; do
+          [ -z "$$topico" ] && continue
+          /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka-1:9092 --create --if-not-exists --topic "$$topico" --partitions "$$particiones" --replication-factor "$$replicas" --config min.insync.replicas="$$isr"
+        done < /topics.conf
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka-1:9092 --describe --topic telemetria | head -3
+
+  bd-primaria:
+    image: timescale/timescaledb:2.17.2-pg16
+    environment:
+      POSTGRES_USER: smartgrid
+      POSTGRES_PASSWORD: smartgrid
+      POSTGRES_DB: smartgrid
+    command: ["postgres", "-c", "wal_level=replica", "-c", "max_wal_senders=10", "-c", "wal_keep_size=2048MB", "-c", "hot_standby=on"]
+    ports:
+      - "5434:5432"
+    volumes:
+      - ../../datos:/datos:ro
+      - ./infra/bd:/docker-entrypoint-initdb.d:ro
+      - bd-primaria:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartgrid -d smartgrid"]
+      interval: 5s
+      retries: 30
+
+  bd-replica:
+    image: timescale/timescaledb:2.17.2-pg16
+    depends_on:
+      bd-primaria:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: replicador
+      POSTGRES_PASSWORD: smartgrid
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        if [ ! -s /var/lib/postgresql/data/PG_VERSION ]; then
+          until pg_basebackup -h bd-primaria -U replicador -D /var/lib/postgresql/data -Fp -Xs -R; do echo "esperando la primaria"; rm -rf /var/lib/postgresql/data/*; sleep 3; done
+        fi
+        chown -R postgres:postgres /var/lib/postgresql/data
+        chmod 700 /var/lib/postgresql/data
+        exec docker-entrypoint.sh postgres
+    ports:
+      - "5435:5432"
+    volumes:
+      - bd-replica:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartgrid -d smartgrid"]
+      interval: 5s
+      retries: 30
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:25.0.6
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    ports:
+      - "8180:8080"
+    volumes:
+      - ./infra/keycloak/realm-cod.json:/opt/keycloak/data/import/realm-cod.json:ro
+
+  ingesta-1:
+    <<: *app
+    build:
+      <<: *app-build
+      args:
+        JAR: ingesta.jar
+    command: ["--puerto", "10001"]
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+    ports:
+      - "10001:10001"
+
+  ingesta-2:
+    <<: *app
+    build:
+      <<: *app-build
+      args:
+        JAR: ingesta.jar
+    command: ["--puerto", "10002"]
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+    ports:
+      - "10002:10002"
+
+  procesamiento:
+    <<: *app
+    build:
+      <<: *app-build
+      args:
+        JAR: tiempo-real.jar
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+      bd-primaria:
+        condition: service_healthy
+    deploy:
+      replicas: 2
+
+  analitica-master:
+    <<: *app
+    build:
+      <<: *app-build
+      args:
+        JAR: analitica-master.jar
+    command: ["servidor"]
+    depends_on:
+      bd-primaria:
+        condition: service_healthy
+    ports:
+      - "10200:10200"
+
+  analitica-worker:
+    <<: *app
+    build:
+      <<: *app-build
+      args:
+        JAR: analitica-worker.jar
+    environment:
+      <<: *app-env
+      JDBC_URL: jdbc:postgresql://bd-replica:5432/smartgrid
+      COORDINADOR: "Coordinador:tcp -h analitica-master -p 10200"
+    depends_on:
+      bd-replica:
+        condition: service_healthy
+      analitica-master:
+        condition: service_started
+    deploy:
+      replicas: 2
+
+  cod:
+    <<: *app
+    build:
+      <<: *app-build
+      args:
+        JAR: cod-dashboard.jar
+    environment:
+      <<: *app-env
+      MASTER_ENDPOINT: "ConsultaPerdidas:tcp -h analitica-master -p 10200"
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+      bd-primaria:
+        condition: service_healthy
+    ports:
+      - "8081:8081"
+
+  api:
+    <<: *app
+    build:
+      <<: *app-build
+      args:
+        JAR: api-calidad.jar
+    environment:
+      <<: *app-env
+      JDBC_URL: jdbc:postgresql://bd-replica:5432/smartgrid
+      JWK_SET_URI: http://keycloak:8080/realms/smartgrid/protocol/openid-connect/certs
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+      bd-replica:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+    ports:
+      - "8082:8082"
+
+volumes:
+  bd-primaria:
+  bd-replica:

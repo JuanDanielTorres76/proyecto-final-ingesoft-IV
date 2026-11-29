@@ -31,6 +31,9 @@ public final class Configuracion {
         valores.put("salida", "resultados");
         valores.put("etiqueta", "");
         valores.put("url-reportes", "");
+        valores.put("token-url", "");
+        valores.put("client-id", "terminal-campo");
+        valores.put("client-secret", "terminal-secreto");
         valores.put("semilla", "2026");
     }
 

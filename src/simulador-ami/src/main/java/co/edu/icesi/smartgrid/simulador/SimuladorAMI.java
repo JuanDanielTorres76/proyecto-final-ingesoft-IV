@@ -32,7 +32,7 @@ public final class SimuladorAMI {
         }
         for (Topologia.Transformador t : topologia.transformadores().values()) {
             MacromedidorSimulado macro = new MacromedidorSimulado(t, semilla);
-            macro.asociar(metersPorTrafo.getOrDefault(t.id(), List.of()));
+            macro.asociar(metersPorTrafo.getOrDefault(t.id(), List.of()), topologia.medidoresOriginales(t.id()));
             porTrafo.computeIfAbsent(t.id(), k -> new ArrayList<>()).add(macro);
         }
         int totalDispositivos = porTrafo.values().stream().mapToInt(List::size).sum();
@@ -77,7 +77,8 @@ public final class SimuladorAMI {
                         trafosPorCircuito.computeIfAbsent(t.circuitId(), k -> new ArrayList<>()).add(t.id()));
                 for (Map.Entry<String, List<String>> e : trafosPorCircuito.entrySet()) {
                     planificador.scheduleWithFixedDelay(new TerminalCampoSimulada("TERM-" + e.getKey(), e.getValue(),
-                            conf.texto("url-reportes"), semilla), 10, 60, TimeUnit.SECONDS);
+                            conf.texto("url-reportes"), semilla, conf.texto("token-url"), conf.texto("client-id"),
+                            conf.texto("client-secret")), 10, 60, TimeUnit.SECONDS);
                 }
             }
 
@@ -108,7 +109,7 @@ public final class SimuladorAMI {
             try {
                 IngestaAMIPrx proxy = IngestaAMIPrx.checkedCast(communicator.stringToProxy(endpoint));
                 if (proxy != null) {
-                    return proxy;
+                    return proxy.ice_connectionCached(false);
                 }
                 throw new IllegalStateException("El objeto remoto no implementa IngestaAMI: " + endpoint);
             } catch (com.zeroc.Ice.LocalException e) {

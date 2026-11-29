@@ -136,10 +136,10 @@ public final class Metricas {
         synchronized (latencias) {
             todas = new ArrayList<>(latencias);
         }
+        long ok = Math.min(aceptados.sum(), gen);
         return String.format(java.util.Locale.ROOT,
                 "generados=%d aceptados=%d perdidos=%d pendientes=%d reintentos=%d success=%s%% missing=%s%% p95=%sms",
-                gen, aceptados.sum(), perdidos.sum(), pendientes, reintentos.sum(),
-                pct(aceptados.sum(), gen), pct(gen - aceptados.sum(), gen), p(todas, 95));
+                gen, ok, perdidos.sum(), pendientes, reintentos.sum(), pct(ok, gen), pct(gen - ok, gen), p(todas, 95));
     }
 
     private static String pct(long a, long b) {

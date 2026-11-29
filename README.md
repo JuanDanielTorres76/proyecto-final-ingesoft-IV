@@ -32,7 +32,11 @@ Genera el código de los contratos Slice (`src/contratos/slice`) y deja los ejec
 
 ```bash
 python3 src/simulador-ami/dataset/generar_dataset.py datos
+python3 src/simulador-ami/dataset/generar_dataset.py --escala 5
+python3 src/simulador-ami/dataset/generar_dataset.py --escala 10
 ```
+
+La escala 1 es el dataset base (2.020 medidores, ≈0,76 millones de lecturas). Las escalas 5 y 10 se usan solo en el experimento de volumen del análisis anual y quedan en `datos/escala-5` y `datos/escala-10`; se cargan con `--datos-servidor /datos/escala-5`.
 
 ## Simulador AMI
 
@@ -58,3 +62,69 @@ java -jar build/jars/simulador-ami.jar --escenario falla-red --falla-red 20:30 -
 | `--etiqueta` | escenario y hora | Nombre de los archivos de resultados |
 
 Cada ejecución deja en `resultados/` un `_resumen.csv` (Success Rate, Missing Rate, throughput y latencias) y un `_serie.csv` con las métricas segundo a segundo.
+
+## Monolito base
+
+Un solo proceso: recibe por ICE (`IngestaAMI`, puerto 10000), persiste en PostgreSQL de forma síncrona, actualiza el estado de la red en memoria y sirve el dashboard por HTTP (puerto 8080), que consulta el estado cada 2 s.
+
+```bash
+docker compose -f src/monolito-base/docker-compose.yml up -d bd-monolito
+java -jar build/jars/monolito-base.jar cargar-historico
+java -jar build/jars/monolito-base.jar analisis-anual --anio 2025
+java -jar build/jars/monolito-base.jar servidor
+```
+
+Con el monolito corriendo, en otra terminal:
+
+```bash
+java -jar build/jars/simulador-ami.jar --escenario last-gasp --medidores 20000 --url-reportes http://localhost:8080/api/reportes
+```
+
+El dashboard queda en http://localhost:8080. El análisis anual deja su tiempo, CPU y memoria en `resultados/analisis_monolito_*.csv`.
+
+| Comando | Qué hace |
+|---|---|
+| `cargar-historico` | Carga la topología y el año de lecturas desde `datos/` (COPY dentro del contenedor de la base de datos) |
+| `analisis-anual` | En un solo hilo: balance y % de pérdidas por transformador y mes (críticos sobre `--umbral-critico`, 7 % por defecto) y ranking de medidores sospechosos a partir de su consumo diario frente a sus vecinos del mismo transformador |
+| `servidor` | Ingesta ICE, estado de la red y dashboard |
+
+Para correr el monolito también en contenedor: `docker compose --profile contenedor up -d --build` desde `src/monolito-base`.
+
+## Arquitectura distribuida
+
+Kafka en KRaft (3 brokers, réplica ×3), PostgreSQL 16 + TimescaleDB (primaria y réplica), Keycloak, dos gateways de ingesta ICE, workers de procesamiento en un consumer group, Master y Workers de analítica sobre ICE, Servidor COD (Spring Boot, MVC + Observer por WebSocket) y API Gateway (Spring Boot + Spring Security).
+
+```bash
+gradle build
+docker compose -f src/arquitectura-distribuida/docker-compose.yml up -d --build
+java -jar build/jars/analitica-master.jar cargar-historico
+```
+
+| Servicio | Acceso |
+|---|---|
+| Ingesta ICE | `IngestaAMI:tcp -h localhost -p 10001:tcp -h localhost -p 10002` |
+| Dashboard del COD | http://localhost:8081 (consola de pérdidas en `/perdidas.html`) |
+| API de calidad | http://localhost:8082/v1 (token de Keycloak) |
+| Keycloak | http://localhost:8180 (admin / admin) |
+| Master de analítica | `ConsultaPerdidas:tcp -h localhost -p 10200` |
+| Base de datos primaria / réplica | localhost:5434 / localhost:5435 |
+
+Simulador contra la arquitectura distribuida, con las terminales de campo autenticadas:
+
+```bash
+java -jar build/jars/simulador-ami.jar --endpoint "IngestaAMI:tcp -h localhost -p 10001:tcp -h localhost -p 10002" --escenario last-gasp --medidores 20000 --url-reportes http://localhost:8082/v1/reportes --token-url http://localhost:8180/realms/smartgrid/protocol/openid-connect/token
+```
+
+Análisis anual con Master-Worker (escalar los workers cambia el paralelismo):
+
+```bash
+docker compose -f src/arquitectura-distribuida/docker-compose.yml up -d --scale analitica-worker=4
+java -jar build/jars/analitica-master.jar cierre --anio 2025
+```
+
+Consulta externa con token:
+
+```bash
+TOKEN=$(curl -s -d grant_type=client_credentials -d client_id=regulador-creg -d client_secret=regulador-secreto http://localhost:8180/realms/smartgrid/protocol/openid-connect/token | python3 -c "import sys,json;print(json.load(sys.stdin)['access_token'])")
+curl -H "Authorization: Bearer $TOKEN" http://localhost:8082/v1/calidad/C03
+```

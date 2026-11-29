@@ -32,10 +32,10 @@ public final class SmartMeterSimulado extends DispositivoSimulado {
         int evento = eventoForzado;
         if (evento == EV_NORMAL) {
             double r = aleatorio.nextDouble();
-            if (r < 0.003) {
+            if (r < 0.0005) {
                 evento = EV_CAIDA_TENSION;
                 voltaje = voltajeNominal * (0.82 + aleatorio.nextDouble() * 0.08);
-            } else if (r < 0.0032) {
+            } else if (r < 0.0006) {
                 evento = EV_TAMPER;
             }
         }

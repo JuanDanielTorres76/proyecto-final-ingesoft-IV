@@ -1,0 +1,22 @@
+server:
+  port: ${PUERTO:8082}
+spring:
+  application:
+    name: api-calidad
+  datasource:
+    url: ${JDBC_URL:jdbc:postgresql://localhost:5435/smartgrid}
+    username: smartgrid
+    password: smartgrid
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:29092,localhost:29093,localhost:29094}
+    producer:
+      acks: all
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: ${JWK_SET_URI:http://localhost:8180/realms/smartgrid/protocol/openid-connect/certs}
+smartgrid:
+  solicitudes-por-segundo-por-cliente: ${LIMITE_TASA:100}

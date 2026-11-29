@@ -56,6 +56,16 @@ public final class Topologia {
         return resultado;
     }
 
+    public int medidoresOriginales(String transformerId) {
+        int n = 0;
+        for (Medidor m : medidores) {
+            if (m.transformerId().equals(transformerId)) {
+                n++;
+            }
+        }
+        return n;
+    }
+
     public Map<String, Transformador> transformadores() {
         return transformadores;
     }

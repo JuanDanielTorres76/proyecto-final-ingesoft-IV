@@ -1,5 +1,13 @@
 rootProject.name = 'smartgrid-ami'
 
-include 'contratos', 'simulador-ami'
+include 'contratos', 'simulador-ami', 'monolito-base'
 project(':contratos').projectDir = file('src/contratos')
 project(':simulador-ami').projectDir = file('src/simulador-ami')
+project(':monolito-base').projectDir = file('src/monolito-base')
+
+include 'ingesta', 'procesamiento', 'analitica', 'cod', 'api'
+project(':ingesta').projectDir = file('src/arquitectura-distribuida/ingesta')
+project(':procesamiento').projectDir = file('src/arquitectura-distribuida/procesamiento')
+project(':analitica').projectDir = file('src/arquitectura-distribuida/analitica')
+project(':cod').projectDir = file('src/arquitectura-distribuida/cod')
+project(':api').projectDir = file('src/arquitectura-distribuida/api')

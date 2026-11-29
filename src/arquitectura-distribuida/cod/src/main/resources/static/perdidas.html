@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consola de pérdidas</title>
+<style>
+body{margin:0;padding:16px 20px;font-family:Arial,Helvetica,sans-serif;color:#111}
+h1{font-size:18px;margin:0 0 4px}
+h2{font-size:14px;margin:18px 0 6px}
+.sub{font-size:12px;color:#555}
+button{font-size:13px;padding:6px 12px;background:#1F4E78;color:#fff;border:0;border-radius:4px;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{padding:4px 6px;border-bottom:1px solid #e3e3e3;text-align:left}
+th{background:#1F4E78;color:#fff}
+a{color:#1F4E78}
+</style>
+</head>
+<body>
+<h1>Consola de pérdidas no técnicas · 2025</h1>
+<div class="sub"><a href="index.html">Volver al mapa</a></div>
+<p><button id="cierre">Ejecutar cierre anual</button> <span class="sub" id="estado"></span></p>
+<div class="grid">
+<div><h2>Transformadores y meses críticos</h2><table id="perdidas"></table></div>
+<div><h2>Ranking de medidores sospechosos</h2><table id="sospechosos"></table></div>
+</div>
+<script>
+async function cargar(){
+  const p=await (await fetch('/api/perdidas')).json();
+  document.getElementById('perdidas').innerHTML='<tr><th>Trafo</th><th>Circuito</th><th>Mes</th><th>Pérdida %</th></tr>'+p.filter(x=>x.critico).slice(0,40).map(x=>`<tr><td>${x.transformador}</td><td>${x.circuito}</td><td>${x.mes}</td><td>${x.pct.toFixed(1)}</td></tr>`).join('');
+  const s=await (await fetch('/api/sospechosos')).json();
+  document.getElementById('sospechosos').innerHTML='<tr><th>Medidor</th><th>Trafo</th><th>Caída %</th><th>Desde</th></tr>'+s.slice(0,40).map(x=>`<tr><td>${x.medidor}</td><td>${x.transformador}</td><td>${x.caida.toFixed(1)}</td><td>${x.desde}</td></tr>`).join('');
+}
+document.getElementById('cierre').onclick=async()=>{
+  const e=document.getElementById('estado');e.textContent='Ejecutando…';
+  const r=await fetch('/api/cierre',{method:'POST'});
+  if(!r.ok){e.textContent='Error: '+r.status;return;}
+  const d=await r.json();
+  e.textContent=`${d.workers} workers · ${d.lecturas.toLocaleString()} lecturas · ${d.criticos} meses críticos · ${d.sospechosos} sospechosos · ${d.duracionMs} ms`;
+  cargar();
+};
+cargar();
+</script>
+</body>
+</html>

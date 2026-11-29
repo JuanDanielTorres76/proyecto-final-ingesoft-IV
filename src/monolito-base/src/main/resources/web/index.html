@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COD Smart Grid AMI</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+body{margin:0;font-family:Arial,Helvetica,sans-serif;display:grid;grid-template-columns:1fr 380px;height:100vh;color:#111}
+#mapa{height:100vh}
+aside{overflow:auto;padding:12px 14px;border-left:1px solid #ddd;background:#fafafa}
+h1{font-size:16px;margin:0 0 4px}
+h2{font-size:13px;margin:14px 0 6px}
+.sub{font-size:12px;color:#555}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{padding:4px 5px;border-bottom:1px solid #e3e3e3;text-align:left}
+th{background:#1F4E78;color:#fff}
+.chip{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div id="mapa"></div>
+<aside>
+<h1>Centro de Operación y Distribución</h1>
+<div class="sub" id="info">Conectando…</div>
+<h2>Circuitos</h2>
+<table id="circuitos"></table>
+<h2>Ranking de sospechosos (2025)</h2>
+<table id="sospechosos"></table>
+<h2>Últimas alarmas</h2>
+<table id="alarmas"></table>
+</aside>
+<script>
+const COLORES={normal:'#2e7d32',advertencia:'#f9a825',fraude:'#6a1b9a',corte:'#c62828'};
+const mapa=L.map('mapa').setView([3.43,-76.53],12);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(mapa);
+const marcadores={};
+const MODO=document.querySelector('meta[name=modo]')?.content||'polling';
+function pintar(e){
+  let m=marcadores[e.id];
+  const color=COLORES[e.estado]||'#555';
+  if(!m){m=L.circleMarker([e.lat,e.lon],{radius:7,weight:1,color:'#222',fillOpacity:.9}).addTo(mapa);marcadores[e.id]=m;}
+  m.setStyle({fillColor:color});
+  m.bindTooltip(`${e.id} · ${e.circuito} · ${e.estado}`);
+}
+async function estado(){
+  const r=await fetch('/api/estado');const d=await r.json();
+  d.transformadores.forEach(pintar);
+  document.getElementById('circuitos').innerHTML='<tr><th>Circuito</th><th>Estado</th></tr>'+d.circuitos.map(c=>`<tr><td>${c.nombre}</td><td><span class="chip" style="background:${COLORES[c.estado]}"></span>${c.estado}</td></tr>`).join('');
+  document.getElementById('info').textContent=`Actualizado ${new Date().toLocaleTimeString()} · ${d.transformadores.length} transformadores · ${MODO}`;
+}
+async function alarmas(){
+  const r=await fetch('/api/alarmas');const d=await r.json();
+  document.getElementById('alarmas').innerHTML='<tr><th>Trafo</th><th>Categoría</th><th>P</th><th>Hora</th></tr>'+d.slice(0,25).map(a=>`<tr><td>${a.transformador}</td><td>${a.categoria}</td><td>${a.prioridad}</td><td>${a.ts.substring(11,19)}</td></tr>`).join('');
+}
+async function sospechosos(){
+  const r=await fetch('/api/sospechosos');const d=await r.json();
+  document.getElementById('sospechosos').innerHTML='<tr><th>Medidor</th><th>Trafo</th><th>Caída</th><th>Desde</th></tr>'+d.slice(0,15).map(s=>`<tr><td>${s.medidor}</td><td>${s.transformador}</td><td>${s.caida}%</td><td>${s.desde}</td></tr>`).join('');
+}
+estado();alarmas();sospechosos();
+setInterval(estado,2000);setInterval(alarmas,4000);
+</script>
+</body>
+</html>

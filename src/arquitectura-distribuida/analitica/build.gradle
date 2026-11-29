@@ -1,0 +1,21 @@
+dependencies {
+    implementation project(':contratos')
+    runtimeOnly 'org.postgresql:postgresql:42.7.4'
+}
+
+def fat(String nombre, String clase) {
+    tasks.register(nombre.replace('-', '').replace('.jar', ''), Jar) {
+        archiveFileName = nombre
+        destinationDirectory = rootProject.layout.buildDirectory.dir('jars')
+        manifest { attributes 'Main-Class': clase }
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+        from sourceSets.main.output
+        dependsOn configurations.runtimeClasspath
+        from { configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) } }
+    }
+}
+
+fat('analitica-master.jar', 'co.edu.icesi.smartgrid.analitica.MasterAnalitica')
+fat('analitica-worker.jar', 'co.edu.icesi.smartgrid.analitica.WorkerAnalitica')
+
+build.dependsOn 'analiticamaster', 'analiticaworker'

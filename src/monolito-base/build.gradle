@@ -1,0 +1,22 @@
+apply plugin: 'application'
+
+dependencies {
+    implementation project(':contratos')
+    runtimeOnly 'org.postgresql:postgresql:42.7.4'
+}
+
+application {
+    mainClass = 'co.edu.icesi.smartgrid.monolito.MonolitoAMI'
+}
+
+tasks.register('fatJar', Jar) {
+    archiveFileName = 'monolito-base.jar'
+    destinationDirectory = rootProject.layout.buildDirectory.dir('jars')
+    manifest { attributes 'Main-Class': application.mainClass.get() }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from sourceSets.main.output
+    dependsOn configurations.runtimeClasspath
+    from { configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) } }
+}
+
+build.dependsOn 'fatJar'

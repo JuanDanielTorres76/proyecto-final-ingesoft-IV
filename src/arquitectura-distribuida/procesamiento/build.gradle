@@ -1,0 +1,24 @@
+apply plugin: 'application'
+
+dependencies {
+    implementation project(':contratos')
+    implementation 'org.apache.kafka:kafka-clients:3.8.0'
+    runtimeOnly 'org.slf4j:slf4j-simple:2.0.13'
+    runtimeOnly 'org.postgresql:postgresql:42.7.4'
+}
+
+application {
+    mainClass = 'co.edu.icesi.smartgrid.procesamiento.ProcesadorTelemetriaWorker'
+}
+
+tasks.register('fatJar', Jar) {
+    archiveFileName = 'tiempo-real.jar'
+    destinationDirectory = rootProject.layout.buildDirectory.dir('jars')
+    manifest { attributes 'Main-Class': application.mainClass.get() }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from sourceSets.main.output
+    dependsOn configurations.runtimeClasspath
+    from { configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) } }
+}
+
+build.dependsOn 'fatJar'

@@ -9,6 +9,7 @@ module ami
     {
         string meterId;
         string transformerId;
+        bool esMacromedidor;
     }
 
     sequence<MedidorTopologia> TopologiaParcial;
@@ -29,11 +30,39 @@ module ami
         double energiaMedidoresKwh;
     }
 
-    sequence<BalanceMensual> ResultadoParcial;
+    sequence<BalanceMensual> BalancesMensuales;
+
+    struct SospechosoMedidor
+    {
+        string meterId;
+        string transformerId;
+        double puntaje;
+        double caidaPct;
+        string fechaCambio;
+        int eventosTamper;
+        bool sospechoso;
+    }
+
+    sequence<SospechosoMedidor> Sospechosos;
+
+    struct ResultadoTarea
+    {
+        string tareaId;
+        BalancesMensuales balances;
+        Sospechosos sospechosos;
+        long lecturas;
+        long duracionMs;
+    }
 
     interface Balance
     {
-        ResultadoParcial calcularBalance(TareaBalance tarea);
+        ResultadoTarea calcularBalance(TareaBalance tarea);
+    }
+
+    interface Coordinador
+    {
+        void registrarWorker(Balance* worker);
+        void retirarWorker(Balance* worker);
     }
 
     struct PerdidaMensual
@@ -54,7 +83,9 @@ module ami
     {
         int anio;
         int transformadores;
+        long lecturas;
         int criticos;
+        int sospechosos;
         long duracionMs;
         int workers;
     }
@@ -63,5 +94,6 @@ module ami
     {
         ResumenCierre ejecutarCierre(int anio);
         ResultadosPerdidas consultarAnio(int anio);
+        Sospechosos consultarSospechosos(int anio);
     }
 }

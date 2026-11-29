@@ -1,0 +1,17 @@
+server:
+  port: ${PUERTO:8081}
+spring:
+  application:
+    name: cod-dashboard
+  datasource:
+    url: ${JDBC_URL:jdbc:postgresql://localhost:5434/smartgrid}
+    username: smartgrid
+    password: smartgrid
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:29092,localhost:29093,localhost:29094}
+    consumer:
+      auto-offset-reset: latest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+smartgrid:
+  master-endpoint: ${MASTER_ENDPOINT:ConsultaPerdidas:tcp -h localhost -p 10200}

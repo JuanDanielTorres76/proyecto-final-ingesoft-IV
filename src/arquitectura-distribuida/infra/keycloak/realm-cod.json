@@ -1,0 +1,40 @@
+{
+  "realm": "smartgrid",
+  "enabled": true,
+  "accessTokenLifespan": 300,
+  "clients": [
+    {
+      "clientId": "regulador-creg",
+      "name": "Regulador (CREG / Superservicios)",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "regulador-secreto",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "protocol": "openid-connect"
+    },
+    {
+      "clientId": "app-ciudadana",
+      "name": "App ciudadana",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "ciudadana-secreto",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "protocol": "openid-connect"
+    },
+    {
+      "clientId": "terminal-campo",
+      "name": "Terminal de campo",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "terminal-secreto",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "protocol": "openid-connect"
+    }
+  ]
+}
