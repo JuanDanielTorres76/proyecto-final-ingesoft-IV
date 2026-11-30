@@ -1,0 +1,7 @@
+fase,tipo,estado,solicitudes
+mixta,sin-token,401,800
+mixta,token-invalido,401,800
+mixta,valida-ciudadana,200,3200
+mixta,valida-regulador,200,3200
+rafaga,rafaga-regulador,200,2099
+rafaga,rafaga-regulador,429,2901

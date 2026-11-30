@@ -7,6 +7,7 @@ services:
       POSTGRES_USER: smartgrid
       POSTGRES_PASSWORD: smartgrid
       POSTGRES_DB: smartgrid
+    command: ["postgres", "-c", "shared_buffers=512MB"]
     ports:
       - "5433:5432"
     volumes:
@@ -27,6 +28,8 @@ services:
     ports:
       - "10000:10000"
       - "8080:8080"
+    volumes:
+      - ../../resultados:/app/resultados
     profiles:
       - contenedor
 

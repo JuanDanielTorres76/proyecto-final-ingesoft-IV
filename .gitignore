@@ -18,4 +18,8 @@ build/
 ~$*
 
 .gradle/
-resultados/
+resultados/*
+!resultados/experimentos/
+resultados/experimentos/**/buffer/
+bateria.log
+bateria-faltante.log

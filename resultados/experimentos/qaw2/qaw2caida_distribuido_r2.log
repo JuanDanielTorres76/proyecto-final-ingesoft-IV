@@ -1,0 +1,21 @@
+Simulador AMI: escenario=NORMAL dispositivos=20080 concentradores=80 confiable=true duracion=90s endpoint=IngestaAMI:tcp -h localhost -p 10001:tcp -h localhost -p 10002
+  generados=9609 aceptados=9609 perdidos=0 pendientes=0 reintentos=0 success=100.00% missing=0.00% p95=54ms
+  generados=19893 aceptados=19893 perdidos=0 pendientes=0 reintentos=0 success=100.00% missing=0.00% p95=46ms
+  generados=29732 aceptados=29515 perdidos=0 pendientes=183 reintentos=0 success=99.27% missing=0.73% p95=35ms
+  generados=39534 aceptados=39534 perdidos=0 pendientes=0 reintentos=0 success=100.00% missing=0.00% p95=25ms
+  generados=49966 aceptados=49966 perdidos=0 pendientes=0 reintentos=0 success=100.00% missing=0.00% p95=24ms
+  generados=59864 aceptados=59864 perdidos=0 pendientes=0 reintentos=0 success=100.00% missing=0.00% p95=23ms
+  generados=70112 aceptados=70112 perdidos=0 pendientes=0 reintentos=0 success=100.00% missing=0.00% p95=21ms
+  generados=79710 aceptados=79516 perdidos=0 pendientes=194 reintentos=0 success=99.76% missing=0.24% p95=19ms
+  generados=89934 aceptados=89934 perdidos=0 pendientes=0 reintentos=0 success=100.00% missing=0.00% p95=19ms
+  generados=100192 aceptados=100192 perdidos=0 pendientes=0 reintentos=0 success=100.00% missing=0.00% p95=18ms
+  generados=110458 aceptados=110389 perdidos=0 pendientes=69 reintentos=0 success=99.94% missing=0.06% p95=18ms
+  generados=120094 aceptados=120094 perdidos=0 pendientes=0 reintentos=0 success=100.00% missing=0.00% p95=19ms
+  generados=129989 aceptados=129989 perdidos=0 pendientes=0 reintentos=0 success=100.00% missing=0.00% p95=20ms
+  generados=140177 aceptados=140177 perdidos=0 pendientes=0 reintentos=0 success=100.00% missing=0.00% p95=20ms
+  generados=150415 aceptados=150415 perdidos=0 pendientes=0 reintentos=0 success=100.00% missing=0.00% p95=19ms
+  generados=160673 aceptados=160673 perdidos=0 pendientes=0 reintentos=0 success=100.00% missing=0.00% p95=19ms
+  generados=170173 aceptados=170173 perdidos=0 pendientes=0 reintentos=0 success=100.00% missing=0.00% p95=19ms
+  generados=180320 aceptados=180320 perdidos=0 pendientes=0 reintentos=0 success=100.00% missing=0.00% p95=18ms
+Resultado: generados=180320 aceptados=180320 perdidos=0 pendientes=0 reintentos=0 success=100.00% missing=0.00% p95=18ms
+Archivos: resultados/experimentos/qaw2/qaw2caida_distribuido_r2_resumen.csv y resultados/experimentos/qaw2/qaw2caida_distribuido_r2_serie.csv

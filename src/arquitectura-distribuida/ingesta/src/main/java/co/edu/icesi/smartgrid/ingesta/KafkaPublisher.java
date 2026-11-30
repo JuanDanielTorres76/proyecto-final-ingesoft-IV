@@ -24,6 +24,11 @@ public final class KafkaPublisher implements AutoCloseable {
             props.load(in);
         }
         props.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, servidores);
+        String acks = System.getenv("KAFKA_ACKS");
+        if (acks != null && !acks.isBlank()) {
+            props.put("acks", acks);
+            props.put("enable.idempotence", Boolean.toString("all".equals(acks)));
+        }
         props.put(ProducerConfig.CLIENT_ID_CONFIG, "ingesta-" + java.util.UUID.randomUUID().toString().substring(0, 8));
         this.productor = new KafkaProducer<>(props);
     }

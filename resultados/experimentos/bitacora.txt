@@ -1,0 +1,679 @@
+[10:12:32] Inicio de la batería completa
+[10:12:32] Deteniendo la arquitectura distribuida y levantando el monolito
+[10:12:48] Cargando el dataset escala 1 en el monolito
+Histórico cargado: 764,241 lecturas, 2020 medidores, 80 transformadores en 18790 ms
+[10:13:16] QAW-1 rampa · monolito · repetición 1
+Archivos: resultados/experimentos/qaw1/qaw1_monolito_r1_resumen.csv y resultados/experimentos/qaw1/qaw1_monolito_r1_serie.csv
+generados=2056070  aceptados=2056070  rechazados=0  missing_rate_pct=0.00  throughput_promedio_dps=16853.0  latencia_lote_p95_ms=92  
+[10:15:30] QAW-1 rampa · monolito · repetición 2
+Archivos: resultados/experimentos/qaw1/qaw1_monolito_r2_resumen.csv y resultados/experimentos/qaw1/qaw1_monolito_r2_serie.csv
+generados=2343110  aceptados=2343110  rechazados=0  missing_rate_pct=0.00  throughput_promedio_dps=19364.5  latencia_lote_p95_ms=94  
+[10:17:41] QAW-1 rampa · monolito · repetición 3
+Archivos: resultados/experimentos/qaw1/qaw1_monolito_r3_resumen.csv y resultados/experimentos/qaw1/qaw1_monolito_r3_serie.csv
+generados=2421102  aceptados=2421102  rechazados=0  missing_rate_pct=0.00  throughput_promedio_dps=20009.1  latencia_lote_p95_ms=108  
+[10:19:53] QAW-3 latencia al operador · monolito · carga base · repetición 1
+Archivos: resultados/experimentos/qaw3/qaw3sim_monolito_base_r1_resumen.csv y resultados/experimentos/qaw3/qaw3sim_monolito_base_r1_serie.csv
+Sonda: modo=polling muestras=22 p50=1063 ms p95=1524 ms p99=1941 ms max=1941 ms
+[10:21:23] QAW-3 latencia al operador · monolito · carga base · repetición 2
+Archivos: resultados/experimentos/qaw3/qaw3sim_monolito_base_r2_resumen.csv y resultados/experimentos/qaw3/qaw3sim_monolito_base_r2_serie.csv
+Sonda: modo=polling muestras=22 p50=1008 ms p95=1842 ms p99=1903 ms max=1903 ms
+[10:22:54] QAW-3 latencia al operador · monolito · carga base · repetición 3
+Archivos: resultados/experimentos/qaw3/qaw3sim_monolito_base_r3_resumen.csv y resultados/experimentos/qaw3/qaw3sim_monolito_base_r3_serie.csv
+Sonda: modo=polling muestras=22 p50=887 ms p95=1778 ms p99=1858 ms max=1858 ms
+[10:24:25] QAW-3 latencia al operador · monolito · carga alta · repetición 1
+Archivos: resultados/experimentos/qaw3/qaw3sim_monolito_alta_r1_resumen.csv y resultados/experimentos/qaw3/qaw3sim_monolito_alta_r1_serie.csv
+Sonda: modo=polling muestras=24 p50=979 ms p95=1546 ms p99=1829 ms max=1829 ms
+[10:25:56] QAW-3 latencia al operador · monolito · carga alta · repetición 2
+Archivos: resultados/experimentos/qaw3/qaw3sim_monolito_alta_r2_resumen.csv y resultados/experimentos/qaw3/qaw3sim_monolito_alta_r2_serie.csv
+Sonda: modo=polling muestras=24 p50=982 ms p95=1541 ms p99=1643 ms max=1643 ms
+[10:27:26] QAW-3 latencia al operador · monolito · carga alta · repetición 3
+Archivos: resultados/experimentos/qaw3/qaw3sim_monolito_alta_r3_resumen.csv y resultados/experimentos/qaw3/qaw3sim_monolito_alta_r3_serie.csv
+Sonda: modo=polling muestras=24 p50=992 ms p95=1847 ms p99=1847 ms max=1847 ms
+[10:28:57] T6 latencia del mapa sin análisis anual en paralelo · monolito · repetición 1
+Archivos: resultados/experimentos/t6/t6sim_monolito_sin_r1_resumen.csv y resultados/experimentos/t6/t6sim_monolito_sin_r1_serie.csv
+Sonda: modo=polling muestras=22 p50=900 ms p95=1772 ms p99=1860 ms max=1860 ms
+[10:30:28] T6 latencia del mapa sin análisis anual en paralelo · monolito · repetición 2
+Archivos: resultados/experimentos/t6/t6sim_monolito_sin_r2_resumen.csv y resultados/experimentos/t6/t6sim_monolito_sin_r2_serie.csv
+Sonda: modo=polling muestras=22 p50=979 ms p95=1773 ms p99=1842 ms max=1842 ms
+[10:31:59] T6 latencia del mapa sin análisis anual en paralelo · monolito · repetición 3
+Archivos: resultados/experimentos/t6/t6sim_monolito_sin_r3_resumen.csv y resultados/experimentos/t6/t6sim_monolito_sin_r3_serie.csv
+Sonda: modo=polling muestras=22 p50=989 ms p95=1652 ms p99=1858 ms max=1858 ms
+[10:33:29] T6 latencia del mapa con análisis anual en paralelo · monolito · repetición 1
+Archivos: resultados/experimentos/t6/t6sim_monolito_con_r1_resumen.csv y resultados/experimentos/t6/t6sim_monolito_con_r1_serie.csv
+Sonda: modo=polling muestras=22 p50=1548 ms p95=2135 ms p99=2186 ms max=2186 ms
+[10:35:06] T6 latencia del mapa con análisis anual en paralelo · monolito · repetición 2
+Archivos: resultados/experimentos/t6/t6sim_monolito_con_r2_resumen.csv y resultados/experimentos/t6/t6sim_monolito_con_r2_serie.csv
+Sonda: modo=polling muestras=22 p50=936 ms p95=1768 ms p99=1858 ms max=1858 ms
+[10:36:36] T6 latencia del mapa con análisis anual en paralelo · monolito · repetición 3
+Archivos: resultados/experimentos/t6/t6sim_monolito_con_r3_resumen.csv y resultados/experimentos/t6/t6sim_monolito_con_r3_serie.csv
+Sonda: modo=polling muestras=22 p50=803 ms p95=1837 ms p99=1839 ms max=1839 ms
+[10:38:10] QAW-2 red caída 30 s · monolito sin Reliable Messaging · repetición 1
+Archivos: resultados/experimentos/qaw2/qaw2red_monolito-sinRM_r1_resumen.csv y resultados/experimentos/qaw2/qaw2red_monolito-sinRM_r1_serie.csv
+generados=160091  aceptados=99868  rechazados=0  missing_rate_pct=37.62  throughput_promedio_dps=1248.4  latencia_lote_p95_ms=371  
+[10:39:31] QAW-2 caída del proceso · monolito · repetición 1
+[10:39:57] Monolito detenido en el segundo 25
+[10:40:28] Monolito reiniciado en el segundo 55
+Archivos: resultados/experimentos/qaw2/qaw2caida_monolito_r1_resumen.csv y resultados/experimentos/qaw2/qaw2caida_monolito_r1_serie.csv
+generados=180014  aceptados=114381  rechazados=0  missing_rate_pct=36.46  throughput_promedio_dps=1256.9  latencia_lote_p95_ms=55  
+[10:41:11] QAW-2 red caída 30 s · monolito sin Reliable Messaging · repetición 2
+Archivos: resultados/experimentos/qaw2/qaw2red_monolito-sinRM_r2_resumen.csv y resultados/experimentos/qaw2/qaw2red_monolito-sinRM_r2_serie.csv
+generados=159915  aceptados=99196  rechazados=0  missing_rate_pct=37.97  throughput_promedio_dps=1240.0  latencia_lote_p95_ms=65  
+[10:42:31] QAW-2 caída del proceso · monolito · repetición 2
+[10:42:57] Monolito detenido en el segundo 25
+[10:43:29] Monolito reiniciado en el segundo 55
+Archivos: resultados/experimentos/qaw2/qaw2caida_monolito_r2_resumen.csv y resultados/experimentos/qaw2/qaw2caida_monolito_r2_serie.csv
+generados=178264  aceptados=113231  rechazados=0  missing_rate_pct=36.48  throughput_promedio_dps=1244.3  latencia_lote_p95_ms=66  
+[10:44:12] QAW-2 red caída 30 s · monolito sin Reliable Messaging · repetición 3
+Archivos: resultados/experimentos/qaw2/qaw2red_monolito-sinRM_r3_resumen.csv y resultados/experimentos/qaw2/qaw2red_monolito-sinRM_r3_serie.csv
+generados=160222  aceptados=99901  rechazados=0  missing_rate_pct=37.65  throughput_promedio_dps=1233.3  latencia_lote_p95_ms=194  
+[10:45:33] QAW-2 caída del proceso · monolito · repetición 3
+[10:45:59] Monolito detenido en el segundo 25
+[10:46:30] Monolito reiniciado en el segundo 55
+Archivos: resultados/experimentos/qaw2/qaw2caida_monolito_r3_resumen.csv y resultados/experimentos/qaw2/qaw2caida_monolito_r3_serie.csv
+generados=180111  aceptados=115131  rechazados=0  missing_rate_pct=36.08  throughput_promedio_dps=1279.2  latencia_lote_p95_ms=65  
+[10:47:13] Deteniendo el monolito y levantando la arquitectura distribuida
+[10:48:50] Cargando el dataset escala 1 en la arquitectura distribuida
+[10:50:58] Kafka sin pendientes de procesamiento (esperó 128 s)
+Histórico cargado: 764,241 lecturas, 2020 medidores, 80 transformadores en 61430 ms
+[10:52:23] QAW-1 rampa · distribuido · repetición 1
+[10:52:26] Kafka sin pendientes de procesamiento (esperó 3 s)
+Archivos: resultados/experimentos/qaw1/qaw1_distribuido_r1_resumen.csv y resultados/experimentos/qaw1/qaw1_distribuido_r1_serie.csv
+generados=2480948  aceptados=2480948  rechazados=0  missing_rate_pct=0.00  throughput_promedio_dps=20503.7  latencia_lote_p95_ms=22  
+[10:57:05] Kafka sin pendientes de procesamiento (esperó 158 s)
+[10:57:15] QAW-1 rampa · distribuido · repetición 2
+[10:57:16] Kafka sin pendientes de procesamiento (esperó 1 s)
+Archivos: resultados/experimentos/qaw1/qaw1_distribuido_r2_resumen.csv y resultados/experimentos/qaw1/qaw1_distribuido_r2_serie.csv
+generados=2468053  aceptados=2468053  rechazados=0  missing_rate_pct=0.00  throughput_promedio_dps=20397.1  latencia_lote_p95_ms=19  
+[11:03:00] Kafka sin pendientes de procesamiento (esperó 224 s)
+[11:03:10] QAW-1 rampa · distribuido · repetición 3
+[11:03:13] Kafka sin pendientes de procesamiento (esperó 3 s)
+Archivos: resultados/experimentos/qaw1/qaw1_distribuido_r3_resumen.csv y resultados/experimentos/qaw1/qaw1_distribuido_r3_serie.csv
+generados=2475413  aceptados=2475413  rechazados=0  missing_rate_pct=0.00  throughput_promedio_dps=20628.4  latencia_lote_p95_ms=14  
+[11:13:33] Kafka sin pendientes de procesamiento (esperó 499 s)
+[11:13:44] Kafka sin pendientes de procesamiento (esperó 1 s)
+[11:13:44] QAW-3 latencia al operador · distribuido · carga base · repetición 1
+Archivos: resultados/experimentos/qaw3/qaw3sim_distribuido_base_r1_resumen.csv y resultados/experimentos/qaw3/qaw3sim_distribuido_base_r1_serie.csv
+Sonda: modo=websocket muestras=13 p50=23270 ms p95=43784 ms p99=43784 ms max=43784 ms
+[11:15:51] Kafka sin pendientes de procesamiento (esperó 36 s)
+[11:15:51] QAW-3 latencia al operador · distribuido · carga base · repetición 2
+Archivos: resultados/experimentos/qaw3/qaw3sim_distribuido_base_r2_resumen.csv y resultados/experimentos/qaw3/qaw3sim_distribuido_base_r2_serie.csv
+Sonda: modo=websocket muestras=18 p50=6313 ms p95=36280 ms p99=36280 ms max=36280 ms
+[11:17:23] Kafka sin pendientes de procesamiento (esperó 2 s)
+[11:17:23] QAW-3 latencia al operador · distribuido · carga base · repetición 3
+Archivos: resultados/experimentos/qaw3/qaw3sim_distribuido_base_r3_resumen.csv y resultados/experimentos/qaw3/qaw3sim_distribuido_base_r3_serie.csv
+Sonda: modo=websocket muestras=6 p50=33698 ms p95=54577 ms p99=54577 ms max=54577 ms
+[11:20:00] Kafka sin pendientes de procesamiento (esperó 67 s)
+[11:20:00] QAW-3 latencia al operador · distribuido · carga alta · repetición 1
+Archivos: resultados/experimentos/qaw3/qaw3sim_distribuido_alta_r1_resumen.csv y resultados/experimentos/qaw3/qaw3sim_distribuido_alta_r1_serie.csv
+Sonda: modo=websocket muestras=15 p50=26261 ms p95=34722 ms p99=34722 ms max=34722 ms
+[11:23:26] Kafka sin pendientes de procesamiento (esperó 115 s)
+[11:23:26] QAW-3 latencia al operador · distribuido · carga alta · repetición 2
+Archivos: resultados/experimentos/qaw3/qaw3sim_distribuido_alta_r2_resumen.csv y resultados/experimentos/qaw3/qaw3sim_distribuido_alta_r2_serie.csv
+Sonda: modo=websocket muestras=28 p50=19011 ms p95=69060 ms p99=69291 ms max=69291 ms
+[11:27:25] Kafka sin pendientes de procesamiento (esperó 148 s)
+[11:27:25] QAW-3 latencia al operador · distribuido · carga alta · repetición 3
+Archivos: resultados/experimentos/qaw3/qaw3sim_distribuido_alta_r3_resumen.csv y resultados/experimentos/qaw3/qaw3sim_distribuido_alta_r3_serie.csv
+Sonda: modo=websocket muestras=18 p50=5753 ms p95=27262 ms p99=27262 ms max=27262 ms
+[11:30:35] Kafka sin pendientes de procesamiento (esperó 99 s)
+[11:30:35] T6 latencia del mapa sin análisis anual en paralelo · distribuido · repetición 1
+Archivos: resultados/experimentos/t6/t6sim_distribuido_sin_r1_resumen.csv y resultados/experimentos/t6/t6sim_distribuido_sin_r1_serie.csv
+Sonda: modo=websocket muestras=8 p50=12592 ms p95=29828 ms p99=29828 ms max=29828 ms
+[11:33:40] Kafka sin pendientes de procesamiento (esperó 94 s)
+[11:33:40] T6 latencia del mapa sin análisis anual en paralelo · distribuido · repetición 2
+Archivos: resultados/experimentos/t6/t6sim_distribuido_sin_r2_resumen.csv y resultados/experimentos/t6/t6sim_distribuido_sin_r2_serie.csv
+Sonda: modo=websocket muestras=14 p50=4733 ms p95=13706 ms p99=13706 ms max=13706 ms
+[11:36:19] Kafka sin pendientes de procesamiento (esperó 69 s)
+[11:36:19] T6 latencia del mapa sin análisis anual en paralelo · distribuido · repetición 3
+Archivos: resultados/experimentos/t6/t6sim_distribuido_sin_r3_resumen.csv y resultados/experimentos/t6/t6sim_distribuido_sin_r3_serie.csv
+Sonda: modo=websocket muestras=12 p50=11047 ms p95=29928 ms p99=29928 ms max=29928 ms
+[11:39:23] Kafka sin pendientes de procesamiento (esperó 93 s)
+[11:39:23] T6 latencia del mapa con análisis anual en paralelo · distribuido · repetición 1
+Archivos: resultados/experimentos/t6/t6sim_distribuido_con_r1_resumen.csv y resultados/experimentos/t6/t6sim_distribuido_con_r1_serie.csv
+Sonda: modo=websocket muestras=16 p50=22937 ms p95=61427 ms p99=61427 ms max=61427 ms
+[11:48:44] Kafka sin pendientes de procesamiento (esperó 1 s)
+[11:48:44] T6 latencia del mapa con análisis anual en paralelo · distribuido · repetición 2
+Archivos: resultados/experimentos/t6/t6sim_distribuido_con_r2_resumen.csv y resultados/experimentos/t6/t6sim_distribuido_con_r2_serie.csv
+Sonda: modo=websocket muestras=10 p50=7296 ms p95=44601 ms p99=44601 ms max=44601 ms
+[11:51:25] Kafka sin pendientes de procesamiento (esperó 3 s)
+[11:51:25] T6 latencia del mapa con análisis anual en paralelo · distribuido · repetición 3
+Archivos: resultados/experimentos/t6/t6sim_distribuido_con_r3_resumen.csv y resultados/experimentos/t6/t6sim_distribuido_con_r3_serie.csv
+Sonda: modo=websocket muestras=11 p50=13335 ms p95=39295 ms p99=39295 ms max=39295 ms
+[11:54:17] Kafka sin pendientes de procesamiento (esperó 3 s)
+[11:54:17] QAW-2 red caída 30 s · distribuido-sinRM · repetición 1
+Archivos: resultados/experimentos/qaw2/qaw2red_distribuido-sinRM_r1_resumen.csv y resultados/experimentos/qaw2/qaw2red_distribuido-sinRM_r1_serie.csv
+generados=159989  aceptados=100109  rechazados=0  missing_rate_pct=37.43  throughput_promedio_dps=1251.4  latencia_lote_p95_ms=22  
+[11:57:01] Kafka sin pendientes de procesamiento (esperó 84 s)
+[11:57:06] Verificación qaw2red_distribuido-sinRM_r1: 100109 aceptados, 0 reenvíos, 100109 filas en la base de datos
+[11:57:06] QAW-2 red caída 30 s · distribuido-conRM · repetición 1
+Archivos: resultados/experimentos/qaw2/qaw2red_distribuido-conRM_r1_resumen.csv y resultados/experimentos/qaw2/qaw2red_distribuido-conRM_r1_serie.csv
+generados=160325  aceptados=160325  rechazados=0  missing_rate_pct=0.00  throughput_promedio_dps=2004.1  latencia_lote_p95_ms=14  
+[11:59:51] Kafka sin pendientes de procesamiento (esperó 84 s)
+[11:59:51] Verificación qaw2red_distribuido-conRM_r1: 160325 aceptados, 800 reenvíos, 160325 filas en la base de datos
+[11:59:51] QAW-2 caída de un worker de procesamiento · repetición 1
+[12:00:53] Worker de procesamiento detenido en el segundo 25 (ade2a25d4d2fdddbfdd7040a7e694fbf9b0804cf15432e693b1f525de7467826)
+generados=179963  aceptados=179963  rechazados=0  missing_rate_pct=0.00  throughput_promedio_dps=1999.6  latencia_lote_p95_ms=20  
+[12:04:35] Kafka sin pendientes de procesamiento (esperó 141 s)
+[12:04:54] Verificación qaw2caida_distribuido_r1: 179963 aceptados, 5 reenvíos, 179963 filas en la base de datos
+[12:05:05] Kafka sin pendientes de procesamiento (esperó 1 s)
+[12:05:05] QAW-2 red caída 30 s · distribuido-sinRM · repetición 2
+Archivos: resultados/experimentos/qaw2/qaw2red_distribuido-sinRM_r2_resumen.csv y resultados/experimentos/qaw2/qaw2red_distribuido-sinRM_r2_serie.csv
+generados=160009  aceptados=99396  rechazados=0  missing_rate_pct=37.88  throughput_promedio_dps=1242.5  latencia_lote_p95_ms=17  
+[12:09:14] Kafka sin pendientes de procesamiento (esperó 168 s)
+[12:09:17] Verificación qaw2red_distribuido-sinRM_r2: 99396 aceptados, 0 reenvíos, 99396 filas en la base de datos
+[12:09:17] QAW-2 red caída 30 s · distribuido-conRM · repetición 2
+Archivos: resultados/experimentos/qaw2/qaw2red_distribuido-conRM_r2_resumen.csv y resultados/experimentos/qaw2/qaw2red_distribuido-conRM_r2_serie.csv
+generados=160278  aceptados=160278  rechazados=0  missing_rate_pct=0.00  throughput_promedio_dps=1978.7  latencia_lote_p95_ms=13  
+[12:13:30] Kafka sin pendientes de procesamiento (esperó 173 s)
+[12:13:42] Verificación qaw2red_distribuido-conRM_r2: 160278 aceptados, 800 reenvíos, 160278 filas en la base de datos
+[12:13:42] QAW-2 caída de un worker de procesamiento · repetición 2
+[12:14:50] Worker de procesamiento detenido en el segundo 25 (ade2a25d4d2fdddbfdd7040a7e694fbf9b0804cf15432e693b1f525de7467826)
+generados=180023  aceptados=180023  rechazados=0  missing_rate_pct=0.00  throughput_promedio_dps=2000.3  latencia_lote_p95_ms=15  
+[12:22:00] Kafka sin pendientes de procesamiento (esperó 227 s)
+[12:22:10] Verificación qaw2caida_distribuido_r2: 180023 aceptados, 0 reenvíos, 180023 filas en la base de datos
+[12:22:21] Kafka sin pendientes de procesamiento (esperó 1 s)
+[12:22:21] QAW-2 red caída 30 s · distribuido-sinRM · repetición 3
+Archivos: resultados/experimentos/qaw2/qaw2red_distribuido-sinRM_r3_resumen.csv y resultados/experimentos/qaw2/qaw2red_distribuido-sinRM_r3_serie.csv
+generados=160043  aceptados=99444  rechazados=0  missing_rate_pct=37.86  throughput_promedio_dps=1243.1  latencia_lote_p95_ms=13  
+[12:28:22] Kafka sin pendientes de procesamiento (esperó 280 s)
+[12:28:41] Verificación qaw2red_distribuido-sinRM_r3: 99444 aceptados, 0 reenvíos, 99444 filas en la base de datos
+[12:28:41] QAW-2 red caída 30 s · distribuido-conRM · repetición 3
+Archivos: resultados/experimentos/qaw2/qaw2red_distribuido-conRM_r3_resumen.csv y resultados/experimentos/qaw2/qaw2red_distribuido-conRM_r3_serie.csv
+generados=160178  aceptados=160178  rechazados=0  missing_rate_pct=0.00  throughput_promedio_dps=2002.2  latencia_lote_p95_ms=14  
+[12:33:07] Kafka sin pendientes de procesamiento (esperó 185 s)
+[12:33:47] Verificación qaw2red_distribuido-conRM_r3: 160178 aceptados, 800 reenvíos, 160178 filas en la base de datos
+[12:33:47] QAW-2 caída de un worker de procesamiento · repetición 3
+[12:34:23] Worker de procesamiento detenido en el segundo 25 (ade2a25d4d2fdddbfdd7040a7e694fbf9b0804cf15432e693b1f525de7467826)
+generados=179967  aceptados=179967  rechazados=0  missing_rate_pct=0.00  throughput_promedio_dps=1999.6  latencia_lote_p95_ms=18  
+[12:43:05] Kafka sin pendientes de procesamiento (esperó 258 s)
+[12:43:18] Verificación qaw2caida_distribuido_r3: 179967 aceptados, 0 reenvíos, 179967 filas en la base de datos
+[12:43:28] QAW-4a API externa: 200 solicitudes/s mixtas y ráfaga de un cliente · repetición 1
+[12:59:27] Deteniendo el monolito y levantando la arquitectura distribuida
+[13:10:11] La base de datos de distribuido ya tiene 80 transformadores
+[13:10:13] Kafka sin pendientes de procesamiento (esperó 2 s)
+[13:10:13] QAW-3 latencia al operador · distribuido · carga base · repetición 1
+Archivos: resultados/experimentos/qaw3/qaw3sim_distribuido_base_r1_resumen.csv y resultados/experimentos/qaw3/qaw3sim_distribuido_base_r1_serie.csv
+Sonda de latencia: modo=websocket url=ws://localhost:8081/ws duracion=80s
+Procesamiento: ventanas=30 registros_por_poll=153 ms_persistir=4058 ms_publicar=1 ms_flush=2 ms_commit=16 edad_max_ms=30971
+[13:13:35] Kafka sin pendientes de procesamiento (esperó 127 s)
+[13:13:35] QAW-3 latencia al operador · distribuido · carga alta · repetición 1
+Archivos: resultados/experimentos/qaw3/qaw3sim_distribuido_alta_r1_resumen.csv y resultados/experimentos/qaw3/qaw3sim_distribuido_alta_r1_serie.csv
+Sonda: modo=websocket muestras=0 p50=0 ms p95=0 ms p99=0 ms max=0 ms
+Procesamiento: ventanas=28 registros_por_poll=504 ms_persistir=12772 ms_publicar=1 ms_flush=1 ms_commit=140 edad_max_ms=65148
+[13:32:04] Deteniendo el monolito y levantando la arquitectura distribuida
+[13:32:53] Deteniendo el monolito y levantando la arquitectura distribuida
+[13:46:54] Deteniendo el monolito y levantando la arquitectura distribuida
+[13:48:10] La base de datos de distribuido ya tiene 80 transformadores
+[13:48:15] Kafka sin pendientes de procesamiento (esperó 5 s)
+[13:48:18] Lecturas en vivo eliminadas en distribuido; la base de datos vuelve al dataset histórico
+[13:48:19] QAW-3 latencia al operador · distribuido · carga base · repetición 1
+Archivos: resultados/experimentos/qaw3/qaw3sim_distribuido_base_r1_resumen.csv y resultados/experimentos/qaw3/qaw3sim_distribuido_base_r1_serie.csv
+Sonda: modo=websocket muestras=27 p50=286 ms p95=1790 ms p99=1797 ms max=1797 ms
+Procesamiento: ventanas=56 registros_por_poll=10 ms_persistir=66 ms_publicar=0 ms_flush=0 ms_commit=2 edad_max_ms=2791
+[13:49:51] Kafka sin pendientes de procesamiento (esperó 1 s)
+[13:49:53] Lecturas en vivo eliminadas en distribuido; la base de datos vuelve al dataset histórico
+[13:49:53] QAW-3 latencia al operador · distribuido · carga alta · repetición 1
+Archivos: resultados/experimentos/qaw3/qaw3sim_distribuido_alta_r1_resumen.csv y resultados/experimentos/qaw3/qaw3sim_distribuido_alta_r1_serie.csv
+Sonda: modo=websocket muestras=31 p50=252 ms p95=867 ms p99=1351 ms max=1351 ms
+Procesamiento: ventanas=56 registros_por_poll=51 ms_persistir=55 ms_publicar=0 ms_flush=0 ms_commit=1 edad_max_ms=1948
+[13:53:20] Inicio de la batería completa
+[13:53:20] Deteniendo la arquitectura distribuida y levantando el monolito
+[13:54:22] Cargando el dataset escala 1 en el monolito
+Histórico cargado: 764,241 lecturas, 2020 medidores, 80 transformadores en 15959 ms
+[13:54:58] Lecturas en vivo eliminadas en monolito; la base de datos vuelve al dataset histórico
+[13:54:58] QAW-1 rampa · monolito · repetición 1
+Archivos: resultados/experimentos/qaw1/qaw1_monolito_r1_resumen.csv y resultados/experimentos/qaw1/qaw1_monolito_r1_serie.csv
+generados=2481293  aceptados=2481293  rechazados=0  missing_rate_pct=0.00  throughput_promedio_dps=20506.6  latencia_lote_p95_ms=79  
+[13:57:21] Lecturas en vivo eliminadas en monolito; la base de datos vuelve al dataset histórico
+[13:57:21] QAW-1 rampa · monolito · repetición 2
+Archivos: resultados/experimentos/qaw1/qaw1_monolito_r2_resumen.csv y resultados/experimentos/qaw1/qaw1_monolito_r2_serie.csv
+generados=2443940  aceptados=2443940  rechazados=0  missing_rate_pct=0.00  throughput_promedio_dps=20197.9  latencia_lote_p95_ms=82  
+[13:59:48] Lecturas en vivo eliminadas en monolito; la base de datos vuelve al dataset histórico
+[13:59:48] QAW-1 rampa · monolito · repetición 3
+Archivos: resultados/experimentos/qaw1/qaw1_monolito_r3_resumen.csv y resultados/experimentos/qaw1/qaw1_monolito_r3_serie.csv
+generados=2446789  aceptados=2446789  rechazados=0  missing_rate_pct=0.00  throughput_promedio_dps=20221.4  latencia_lote_p95_ms=74  
+[14:02:17] Lecturas en vivo eliminadas en monolito; la base de datos vuelve al dataset histórico
+[14:02:17] QAW-3 latencia al operador · monolito · carga base · repetición 1
+Archivos: resultados/experimentos/qaw3/qaw3sim_monolito_base_r1_resumen.csv y resultados/experimentos/qaw3/qaw3sim_monolito_base_r1_serie.csv
+Sonda: modo=polling muestras=22 p50=959 ms p95=1696 ms p99=1902 ms max=1902 ms
+[14:03:58] Lecturas en vivo eliminadas en monolito; la base de datos vuelve al dataset histórico
+[14:03:58] QAW-3 latencia al operador · monolito · carga base · repetición 2
+Archivos: resultados/experimentos/qaw3/qaw3sim_monolito_base_r2_resumen.csv y resultados/experimentos/qaw3/qaw3sim_monolito_base_r2_serie.csv
+Sonda: modo=polling muestras=22 p50=749 ms p95=1634 ms p99=1792 ms max=1792 ms
+[14:06:44] Lecturas en vivo eliminadas en monolito; la base de datos vuelve al dataset histórico
+[14:06:44] QAW-3 latencia al operador · monolito · carga base · repetición 3
+Archivos: resultados/experimentos/qaw3/qaw3sim_monolito_base_r3_resumen.csv y resultados/experimentos/qaw3/qaw3sim_monolito_base_r3_serie.csv
+Sonda: modo=polling muestras=19 p50=12695 ms p95=33789 ms p99=33789 ms max=33789 ms
+[14:08:32] Lecturas en vivo eliminadas en monolito; la base de datos vuelve al dataset histórico
+[14:08:32] QAW-3 latencia al operador · monolito · carga alta · repetición 1
+Archivos: resultados/experimentos/qaw3/qaw3sim_monolito_alta_r1_resumen.csv y resultados/experimentos/qaw3/qaw3sim_monolito_alta_r1_serie.csv
+Sonda: modo=polling muestras=24 p50=1044 ms p95=1442 ms p99=1443 ms max=1443 ms
+[14:10:14] Lecturas en vivo eliminadas en monolito; la base de datos vuelve al dataset histórico
+[14:10:14] QAW-3 latencia al operador · monolito · carga alta · repetición 2
+Archivos: resultados/experimentos/qaw3/qaw3sim_monolito_alta_r2_resumen.csv y resultados/experimentos/qaw3/qaw3sim_monolito_alta_r2_serie.csv
+Sonda: modo=polling muestras=24 p50=722 ms p95=1586 ms p99=1715 ms max=1715 ms
+[14:12:04] Lecturas en vivo eliminadas en monolito; la base de datos vuelve al dataset histórico
+[14:12:04] QAW-3 latencia al operador · monolito · carga alta · repetición 3
+Archivos: resultados/experimentos/qaw3/qaw3sim_monolito_alta_r3_resumen.csv y resultados/experimentos/qaw3/qaw3sim_monolito_alta_r3_serie.csv
+Sonda: modo=polling muestras=24 p50=1044 ms p95=1804 ms p99=1807 ms max=1807 ms
+[14:13:50] Lecturas en vivo eliminadas en monolito; la base de datos vuelve al dataset histórico
+[14:13:50] T6 latencia del mapa sin análisis anual en paralelo · monolito · repetición 1
+Archivos: resultados/experimentos/t6/t6sim_monolito_sin_r1_resumen.csv y resultados/experimentos/t6/t6sim_monolito_sin_r1_serie.csv
+Sonda: modo=polling muestras=22 p50=936 ms p95=1726 ms p99=1776 ms max=1776 ms
+[14:15:35] Lecturas en vivo eliminadas en monolito; la base de datos vuelve al dataset histórico
+[14:15:35] T6 latencia del mapa sin análisis anual en paralelo · monolito · repetición 2
+Archivos: resultados/experimentos/t6/t6sim_monolito_sin_r2_resumen.csv y resultados/experimentos/t6/t6sim_monolito_sin_r2_serie.csv
+Sonda: modo=polling muestras=22 p50=954 ms p95=1714 ms p99=1834 ms max=1834 ms
+[14:17:18] Lecturas en vivo eliminadas en monolito; la base de datos vuelve al dataset histórico
+[14:17:18] T6 latencia del mapa sin análisis anual en paralelo · monolito · repetición 3
+Archivos: resultados/experimentos/t6/t6sim_monolito_sin_r3_resumen.csv y resultados/experimentos/t6/t6sim_monolito_sin_r3_serie.csv
+Sonda: modo=polling muestras=22 p50=940 ms p95=1586 ms p99=1590 ms max=1590 ms
+[14:19:01] Lecturas en vivo eliminadas en monolito; la base de datos vuelve al dataset histórico
+[14:19:01] T6 latencia del mapa con análisis anual en paralelo · monolito · repetición 1
+Archivos: resultados/experimentos/t6/t6sim_monolito_con_r1_resumen.csv y resultados/experimentos/t6/t6sim_monolito_con_r1_serie.csv
+Sonda: modo=polling muestras=22 p50=914 ms p95=1721 ms p99=1726 ms max=1726 ms
+[14:20:52] Lecturas en vivo eliminadas en monolito; la base de datos vuelve al dataset histórico
+[14:20:52] T6 latencia del mapa con análisis anual en paralelo · monolito · repetición 2
+Archivos: resultados/experimentos/t6/t6sim_monolito_con_r2_resumen.csv y resultados/experimentos/t6/t6sim_monolito_con_r2_serie.csv
+Sonda: modo=polling muestras=22 p50=785 ms p95=1437 ms p99=1853 ms max=1853 ms
+[14:22:37] Lecturas en vivo eliminadas en monolito; la base de datos vuelve al dataset histórico
+[14:22:37] T6 latencia del mapa con análisis anual en paralelo · monolito · repetición 3
+Archivos: resultados/experimentos/t6/t6sim_monolito_con_r3_resumen.csv y resultados/experimentos/t6/t6sim_monolito_con_r3_serie.csv
+Sonda: modo=polling muestras=22 p50=931 ms p95=1671 ms p99=1862 ms max=1862 ms
+[14:24:23] Lecturas en vivo eliminadas en monolito; la base de datos vuelve al dataset histórico
+[14:24:23] QAW-2 red caída 30 s · monolito sin Reliable Messaging · repetición 1
+Archivos: resultados/experimentos/qaw2/qaw2red_monolito-sinRM_r1_resumen.csv y resultados/experimentos/qaw2/qaw2red_monolito-sinRM_r1_serie.csv
+generados=159766  aceptados=99139  rechazados=0  missing_rate_pct=37.95  throughput_promedio_dps=1223.9  latencia_lote_p95_ms=99  
+[14:25:43] QAW-2 caída del proceso · monolito · repetición 1
+[14:26:10] Monolito detenido en el segundo 25
+[14:26:42] Monolito reiniciado en el segundo 55
+Archivos: resultados/experimentos/qaw2/qaw2caida_monolito_r1_resumen.csv y resultados/experimentos/qaw2/qaw2caida_monolito_r1_serie.csv
+generados=180414  aceptados=113977  rechazados=0  missing_rate_pct=36.82  throughput_promedio_dps=1252.5  latencia_lote_p95_ms=74  
+[14:27:40] Lecturas en vivo eliminadas en monolito; la base de datos vuelve al dataset histórico
+[14:27:40] QAW-2 red caída 30 s · monolito sin Reliable Messaging · repetición 2
+Archivos: resultados/experimentos/qaw2/qaw2red_monolito-sinRM_r2_resumen.csv y resultados/experimentos/qaw2/qaw2red_monolito-sinRM_r2_serie.csv
+generados=160116  aceptados=99933  rechazados=0  missing_rate_pct=37.59  throughput_promedio_dps=1233.7  latencia_lote_p95_ms=92  
+[14:29:00] QAW-2 caída del proceso · monolito · repetición 2
+[14:29:27] Monolito detenido en el segundo 25
+[14:29:58] Monolito reiniciado en el segundo 55
+Archivos: resultados/experimentos/qaw2/qaw2caida_monolito_r2_resumen.csv y resultados/experimentos/qaw2/qaw2caida_monolito_r2_serie.csv
+generados=180203  aceptados=115328  rechazados=0  missing_rate_pct=36.00  throughput_promedio_dps=1281.4  latencia_lote_p95_ms=53  
+[14:31:02] Lecturas en vivo eliminadas en monolito; la base de datos vuelve al dataset histórico
+[14:31:02] QAW-2 red caída 30 s · monolito sin Reliable Messaging · repetición 3
+Archivos: resultados/experimentos/qaw2/qaw2red_monolito-sinRM_r3_resumen.csv y resultados/experimentos/qaw2/qaw2red_monolito-sinRM_r3_serie.csv
+generados=160243  aceptados=99946  rechazados=0  missing_rate_pct=37.63  throughput_promedio_dps=1249.3  latencia_lote_p95_ms=70  
+[14:32:22] QAW-2 caída del proceso · monolito · repetición 3
+[14:32:49] Monolito detenido en el segundo 25
+[14:33:20] Monolito reiniciado en el segundo 55
+Archivos: resultados/experimentos/qaw2/qaw2caida_monolito_r3_resumen.csv y resultados/experimentos/qaw2/qaw2caida_monolito_r3_serie.csv
+generados=180374  aceptados=114604  rechazados=0  missing_rate_pct=36.46  throughput_promedio_dps=1273.4  latencia_lote_p95_ms=56  
+[14:34:03] Deteniendo el monolito y levantando la arquitectura distribuida
+[14:35:26] Cargando el dataset escala 1 en la arquitectura distribuida
+[14:35:29] Kafka sin pendientes de procesamiento (esperó 3 s)
+Histórico cargado: 764,241 lecturas, 2020 medidores, 80 transformadores en 51312 ms
+[14:36:51] Lecturas en vivo eliminadas en distribuido; la base de datos vuelve al dataset histórico
+[14:36:51] QAW-1 rampa · distribuido · repetición 1
+[14:36:52] Kafka sin pendientes de procesamiento (esperó 1 s)
+Archivos: resultados/experimentos/qaw1/qaw1_distribuido_r1_resumen.csv y resultados/experimentos/qaw1/qaw1_distribuido_r1_serie.csv
+generados=2473622  aceptados=2473622  rechazados=0  missing_rate_pct=0.00  throughput_promedio_dps=20443.2  latencia_lote_p95_ms=30  
+[14:40:09] Kafka sin pendientes de procesamiento (esperó 77 s)
+[14:40:22] Lecturas en vivo eliminadas en distribuido; la base de datos vuelve al dataset histórico
+[14:40:22] QAW-1 rampa · distribuido · repetición 2
+[14:40:24] Kafka sin pendientes de procesamiento (esperó 2 s)
+Archivos: resultados/experimentos/qaw1/qaw1_distribuido_r2_resumen.csv y resultados/experimentos/qaw1/qaw1_distribuido_r2_serie.csv
+generados=2473571  aceptados=2473571  rechazados=0  missing_rate_pct=0.00  throughput_promedio_dps=20613.1  latencia_lote_p95_ms=16  
+[14:43:36] Kafka sin pendientes de procesamiento (esperó 72 s)
+[14:43:47] Lecturas en vivo eliminadas en distribuido; la base de datos vuelve al dataset histórico
+[14:43:47] QAW-1 rampa · distribuido · repetición 3
+[14:43:49] Kafka sin pendientes de procesamiento (esperó 2 s)
+Archivos: resultados/experimentos/qaw1/qaw1_distribuido_r3_resumen.csv y resultados/experimentos/qaw1/qaw1_distribuido_r3_serie.csv
+generados=2466488  aceptados=2466488  rechazados=0  missing_rate_pct=0.00  throughput_promedio_dps=20384.2  latencia_lote_p95_ms=26  
+[14:46:35] Kafka sin pendientes de procesamiento (esperó 46 s)
+[14:46:46] Kafka sin pendientes de procesamiento (esperó 1 s)
+[14:46:47] Lecturas en vivo eliminadas en distribuido; la base de datos vuelve al dataset histórico
+[14:46:47] QAW-3 latencia al operador · distribuido · carga base · repetición 1
+Archivos: resultados/experimentos/qaw3/qaw3sim_distribuido_base_r1_resumen.csv y resultados/experimentos/qaw3/qaw3sim_distribuido_base_r1_serie.csv
+Sonda: modo=websocket muestras=22 p50=128 ms p95=372 ms p99=377 ms max=377 ms
+Procesamiento: ventanas=56 registros_por_poll=7 ms_persistir=38 ms_publicar=0 ms_flush=0 ms_commit=1 edad_max_ms=2150
+[14:48:20] Kafka sin pendientes de procesamiento (esperó 2 s)
+[14:48:21] Lecturas en vivo eliminadas en distribuido; la base de datos vuelve al dataset histórico
+[14:48:21] QAW-3 latencia al operador · distribuido · carga base · repetición 2
+Archivos: resultados/experimentos/qaw3/qaw3sim_distribuido_base_r2_resumen.csv y resultados/experimentos/qaw3/qaw3sim_distribuido_base_r2_serie.csv
+Sonda: modo=websocket muestras=22 p50=48 ms p95=451 ms p99=453 ms max=453 ms
+Procesamiento: ventanas=56 registros_por_poll=6 ms_persistir=27 ms_publicar=0 ms_flush=0 ms_commit=0 edad_max_ms=2217
+[14:49:53] Kafka sin pendientes de procesamiento (esperó 1 s)
+[14:49:54] Lecturas en vivo eliminadas en distribuido; la base de datos vuelve al dataset histórico
+[14:49:54] QAW-3 latencia al operador · distribuido · carga base · repetición 3
+Archivos: resultados/experimentos/qaw3/qaw3sim_distribuido_base_r3_resumen.csv y resultados/experimentos/qaw3/qaw3sim_distribuido_base_r3_serie.csv
+Sonda: modo=websocket muestras=22 p50=81 ms p95=350 ms p99=384 ms max=384 ms
+Procesamiento: ventanas=56 registros_por_poll=9 ms_persistir=36 ms_publicar=0 ms_flush=0 ms_commit=1 edad_max_ms=2805
+[14:51:26] Kafka sin pendientes de procesamiento (esperó 1 s)
+[14:51:27] Lecturas en vivo eliminadas en distribuido; la base de datos vuelve al dataset histórico
+[14:51:27] QAW-3 latencia al operador · distribuido · carga alta · repetición 1
+Archivos: resultados/experimentos/qaw3/qaw3sim_distribuido_alta_r1_resumen.csv y resultados/experimentos/qaw3/qaw3sim_distribuido_alta_r1_serie.csv
+Sonda: modo=websocket muestras=24 p50=113 ms p95=235 ms p99=296 ms max=296 ms
+Procesamiento: ventanas=56 registros_por_poll=66 ms_persistir=81 ms_publicar=0 ms_flush=0 ms_commit=3 edad_max_ms=3037
+[14:53:00] Kafka sin pendientes de procesamiento (esperó 2 s)
+[14:53:01] Lecturas en vivo eliminadas en distribuido; la base de datos vuelve al dataset histórico
+[14:53:01] QAW-3 latencia al operador · distribuido · carga alta · repetición 2
+Archivos: resultados/experimentos/qaw3/qaw3sim_distribuido_alta_r2_resumen.csv y resultados/experimentos/qaw3/qaw3sim_distribuido_alta_r2_serie.csv
+Sonda: modo=websocket muestras=24 p50=179 ms p95=451 ms p99=1175 ms max=1175 ms
+Procesamiento: ventanas=56 registros_por_poll=61 ms_persistir=66 ms_publicar=0 ms_flush=0 ms_commit=3 edad_max_ms=2581
+[14:54:33] Kafka sin pendientes de procesamiento (esperó 1 s)
+[14:54:34] Lecturas en vivo eliminadas en distribuido; la base de datos vuelve al dataset histórico
+[14:54:34] QAW-3 latencia al operador · distribuido · carga alta · repetición 3
+Archivos: resultados/experimentos/qaw3/qaw3sim_distribuido_alta_r3_resumen.csv y resultados/experimentos/qaw3/qaw3sim_distribuido_alta_r3_serie.csv
+Sonda: modo=websocket muestras=24 p50=231 ms p95=884 ms p99=888 ms max=888 ms
+Procesamiento: ventanas=56 registros_por_poll=64 ms_persistir=78 ms_publicar=0 ms_flush=0 ms_commit=2 edad_max_ms=4148
+[14:56:07] Kafka sin pendientes de procesamiento (esperó 2 s)
+[14:56:08] Lecturas en vivo eliminadas en distribuido; la base de datos vuelve al dataset histórico
+[14:56:08] T6 latencia del mapa sin análisis anual en paralelo · distribuido · repetición 1
+Archivos: resultados/experimentos/t6/t6sim_distribuido_sin_r1_resumen.csv y resultados/experimentos/t6/t6sim_distribuido_sin_r1_serie.csv
+Sonda: modo=websocket muestras=22 p50=129 ms p95=139 ms p99=139 ms max=139 ms
+Procesamiento: ventanas=56 registros_por_poll=8 ms_persistir=37 ms_publicar=0 ms_flush=0 ms_commit=1 edad_max_ms=1845
+[14:57:40] Kafka sin pendientes de procesamiento (esperó 1 s)
+[14:57:41] Lecturas en vivo eliminadas en distribuido; la base de datos vuelve al dataset histórico
+[14:57:41] T6 latencia del mapa sin análisis anual en paralelo · distribuido · repetición 2
+Archivos: resultados/experimentos/t6/t6sim_distribuido_sin_r2_resumen.csv y resultados/experimentos/t6/t6sim_distribuido_sin_r2_serie.csv
+Sonda: modo=websocket muestras=22 p50=144 ms p95=1536 ms p99=1536 ms max=1536 ms
+Procesamiento: ventanas=56 registros_por_poll=9 ms_persistir=77 ms_publicar=0 ms_flush=0 ms_commit=3 edad_max_ms=1782
+[14:59:13] Kafka sin pendientes de procesamiento (esperó 1 s)
+[14:59:14] Lecturas en vivo eliminadas en distribuido; la base de datos vuelve al dataset histórico
+[14:59:14] T6 latencia del mapa sin análisis anual en paralelo · distribuido · repetición 3
+Archivos: resultados/experimentos/t6/t6sim_distribuido_sin_r3_resumen.csv y resultados/experimentos/t6/t6sim_distribuido_sin_r3_serie.csv
+Sonda: modo=websocket muestras=22 p50=140 ms p95=661 ms p99=662 ms max=662 ms
+Procesamiento: ventanas=56 registros_por_poll=8 ms_persistir=33 ms_publicar=0 ms_flush=0 ms_commit=0 edad_max_ms=1674
+[15:00:46] Kafka sin pendientes de procesamiento (esperó 1 s)
+[15:00:47] Lecturas en vivo eliminadas en distribuido; la base de datos vuelve al dataset histórico
+[15:00:47] T6 latencia del mapa con análisis anual en paralelo · distribuido · repetición 1
+Archivos: resultados/experimentos/t6/t6sim_distribuido_con_r1_resumen.csv y resultados/experimentos/t6/t6sim_distribuido_con_r1_serie.csv
+Sonda: modo=websocket muestras=22 p50=95 ms p95=210 ms p99=216 ms max=216 ms
+Procesamiento: ventanas=56 registros_por_poll=8 ms_persistir=45 ms_publicar=0 ms_flush=0 ms_commit=1 edad_max_ms=2645
+[15:02:19] Kafka sin pendientes de procesamiento (esperó 1 s)
+[15:02:21] Lecturas en vivo eliminadas en distribuido; la base de datos vuelve al dataset histórico
+[15:02:21] T6 latencia del mapa con análisis anual en paralelo · distribuido · repetición 2
+Archivos: resultados/experimentos/t6/t6sim_distribuido_con_r2_resumen.csv y resultados/experimentos/t6/t6sim_distribuido_con_r2_serie.csv
+Sonda: modo=websocket muestras=22 p50=222 ms p95=594 ms p99=594 ms max=594 ms
+Procesamiento: ventanas=56 registros_por_poll=9 ms_persistir=60 ms_publicar=0 ms_flush=0 ms_commit=1 edad_max_ms=1924
+[15:03:54] Kafka sin pendientes de procesamiento (esperó 2 s)
+[15:03:55] Lecturas en vivo eliminadas en distribuido; la base de datos vuelve al dataset histórico
+[15:03:55] T6 latencia del mapa con análisis anual en paralelo · distribuido · repetición 3
+Archivos: resultados/experimentos/t6/t6sim_distribuido_con_r3_resumen.csv y resultados/experimentos/t6/t6sim_distribuido_con_r3_serie.csv
+Sonda: modo=websocket muestras=22 p50=106 ms p95=1557 ms p99=1557 ms max=1557 ms
+Procesamiento: ventanas=56 registros_por_poll=10 ms_persistir=58 ms_publicar=0 ms_flush=0 ms_commit=2 edad_max_ms=2806
+[15:05:28] Kafka sin pendientes de procesamiento (esperó 2 s)
+[15:05:30] Lecturas en vivo eliminadas en distribuido; la base de datos vuelve al dataset histórico
+[15:05:30] QAW-2 red caída 30 s · distribuido-sinRM · repetición 1
+Archivos: resultados/experimentos/qaw2/qaw2red_distribuido-sinRM_r1_resumen.csv y resultados/experimentos/qaw2/qaw2red_distribuido-sinRM_r1_serie.csv
+generados=160027  aceptados=99573  rechazados=0  missing_rate_pct=37.78  throughput_promedio_dps=1244.7  latencia_lote_p95_ms=17  
+[15:06:53] Kafka sin pendientes de procesamiento (esperó 2 s)
+[15:06:53] Verificación qaw2red_distribuido-sinRM_r1: 99573 aceptados, 0 reenvíos, 99573 filas en la base de datos
+[15:06:53] QAW-2 red caída 30 s · distribuido-conRM · repetición 1
+Archivos: resultados/experimentos/qaw2/qaw2red_distribuido-conRM_r1_resumen.csv y resultados/experimentos/qaw2/qaw2red_distribuido-conRM_r1_serie.csv
+generados=159864  aceptados=159864  rechazados=0  missing_rate_pct=0.00  throughput_promedio_dps=1998.3  latencia_lote_p95_ms=26  
+[15:08:15] Kafka sin pendientes de procesamiento (esperó 2 s)
+[15:08:15] Verificación qaw2red_distribuido-conRM_r1: 159864 aceptados, 800 reenvíos, 159864 filas en la base de datos
+[15:08:19] Lecturas en vivo eliminadas en distribuido; la base de datos vuelve al dataset histórico
+[15:08:19] QAW-2 caída de un worker de procesamiento · repetición 1
+[15:08:50] Worker de procesamiento detenido en el segundo 25 (5852bc455f1160d3a6ae262c117d9d34a36007cacafe5a03c850bc2db003aaa6)
+generados=180337  aceptados=180337  rechazados=0  missing_rate_pct=0.00  throughput_promedio_dps=1981.7  latencia_lote_p95_ms=32  
+[15:10:31] Kafka sin pendientes de procesamiento (esperó 1 s)
+[15:10:31] Verificación qaw2caida_distribuido_r1: 180337 aceptados, 0 reenvíos, 180337 filas en la base de datos
+[15:10:42] Kafka sin pendientes de procesamiento (esperó 1 s)
+[15:10:43] Lecturas en vivo eliminadas en distribuido; la base de datos vuelve al dataset histórico
+[15:10:43] QAW-2 red caída 30 s · distribuido-sinRM · repetición 2
+Archivos: resultados/experimentos/qaw2/qaw2red_distribuido-sinRM_r2_resumen.csv y resultados/experimentos/qaw2/qaw2red_distribuido-sinRM_r2_serie.csv
+generados=160190  aceptados=100005  rechazados=0  missing_rate_pct=37.57  throughput_promedio_dps=1250.1  latencia_lote_p95_ms=17  
+[15:12:06] Kafka sin pendientes de procesamiento (esperó 2 s)
+[15:12:06] Verificación qaw2red_distribuido-sinRM_r2: 100005 aceptados, 0 reenvíos, 100005 filas en la base de datos
+[15:12:06] QAW-2 red caída 30 s · distribuido-conRM · repetición 2
+Archivos: resultados/experimentos/qaw2/qaw2red_distribuido-conRM_r2_resumen.csv y resultados/experimentos/qaw2/qaw2red_distribuido-conRM_r2_serie.csv
+generados=159762  aceptados=159762  rechazados=0  missing_rate_pct=0.00  throughput_promedio_dps=1997.0  latencia_lote_p95_ms=24  
+[15:13:28] Kafka sin pendientes de procesamiento (esperó 2 s)
+[15:13:28] Verificación qaw2red_distribuido-conRM_r2: 159762 aceptados, 800 reenvíos, 159762 filas en la base de datos
+[15:13:29] Lecturas en vivo eliminadas en distribuido; la base de datos vuelve al dataset histórico
+[15:13:29] QAW-2 caída de un worker de procesamiento · repetición 2
+[15:13:59] Worker de procesamiento detenido en el segundo 25 (5852bc455f1160d3a6ae262c117d9d34a36007cacafe5a03c850bc2db003aaa6)
+generados=180320  aceptados=180320  rechazados=0  missing_rate_pct=0.00  throughput_promedio_dps=2003.6  latencia_lote_p95_ms=18  
+[15:15:39] Kafka sin pendientes de procesamiento (esperó 1 s)
+[15:15:39] Verificación qaw2caida_distribuido_r2: 180320 aceptados, 0 reenvíos, 180320 filas en la base de datos
+[15:15:51] Kafka sin pendientes de procesamiento (esperó 2 s)
+[15:15:52] Lecturas en vivo eliminadas en distribuido; la base de datos vuelve al dataset histórico
+[15:15:52] QAW-2 red caída 30 s · distribuido-sinRM · repetición 3
+Archivos: resultados/experimentos/qaw2/qaw2red_distribuido-sinRM_r3_resumen.csv y resultados/experimentos/qaw2/qaw2red_distribuido-sinRM_r3_serie.csv
+generados=159832  aceptados=100085  rechazados=0  missing_rate_pct=37.38  throughput_promedio_dps=1251.1  latencia_lote_p95_ms=22  
+[15:17:15] Kafka sin pendientes de procesamiento (esperó 2 s)
+[15:17:15] Verificación qaw2red_distribuido-sinRM_r3: 100085 aceptados, 0 reenvíos, 100085 filas en la base de datos
+[15:17:15] QAW-2 red caída 30 s · distribuido-conRM · repetición 3
+Archivos: resultados/experimentos/qaw2/qaw2red_distribuido-conRM_r3_resumen.csv y resultados/experimentos/qaw2/qaw2red_distribuido-conRM_r3_serie.csv
+generados=159908  aceptados=159908  rechazados=0  missing_rate_pct=0.00  throughput_promedio_dps=1998.9  latencia_lote_p95_ms=24  
+[15:18:38] Kafka sin pendientes de procesamiento (esperó 2 s)
+[15:18:38] Verificación qaw2red_distribuido-conRM_r3: 159908 aceptados, 800 reenvíos, 159908 filas en la base de datos
+[15:18:39] Lecturas en vivo eliminadas en distribuido; la base de datos vuelve al dataset histórico
+[15:18:39] QAW-2 caída de un worker de procesamiento · repetición 3
+[15:19:09] Worker de procesamiento detenido en el segundo 25 (5852bc455f1160d3a6ae262c117d9d34a36007cacafe5a03c850bc2db003aaa6)
+generados=180472  aceptados=180472  rechazados=0  missing_rate_pct=0.00  throughput_promedio_dps=1983.2  latencia_lote_p95_ms=17  
+[15:20:50] Kafka sin pendientes de procesamiento (esperó 1 s)
+[15:20:50] Verificación qaw2caida_distribuido_r3: 180472 aceptados, 0 reenvíos, 180472 filas en la base de datos
+[15:21:03] Keycloak entrega tokens
+[15:21:03] QAW-4a API externa: 200 solicitudes/s mixtas y ráfaga de un cliente · repetición 1
+API: mixta/sin-token/0=725 mixta/sin-token/401=75 mixta/token-invalido/0=725 mixta/token-invalido/401=75 mixta/valida-ciudadana/0=3020 mixta/valida-ciudadana/200=180 mixta/valida-regulador/0=3025 mixta/valida-regulador/200=175 rafaga/rafaga-regulador/0=5000 | mixta 200 p50=7161 ms p95=9648 ms
+[15:22:38] QAW-4a API externa: 200 solicitudes/s mixtas y ráfaga de un cliente · repetición 2
+API: mixta/sin-token/0=800 mixta/token-invalido/0=800 mixta/valida-ciudadana/0=3200 mixta/valida-regulador/0=3200 rafaga/rafaga-regulador/0=5000
+[15:24:33] QAW-4a API externa: 200 solicitudes/s mixtas y ráfaga de un cliente · repetición 3
+API: mixta/sin-token/0=800 mixta/token-invalido/0=800 mixta/valida-ciudadana/0=3200 mixta/valida-regulador/0=3200 rafaga/rafaga-regulador/0=5000
+[15:26:25] T1 reiniciando la ingesta con acks=all
+[15:26:53] Kafka sin pendientes de procesamiento (esperó 2 s)
+[15:26:54] Lecturas en vivo eliminadas en distribuido; la base de datos vuelve al dataset histórico
+[15:26:54] T1 latencia de ingesta con acks=all · repetición 1
+Archivos: resultados/experimentos/t1/t1_acks-all_r1_resumen.csv y resultados/experimentos/t1/t1_acks-all_r1_serie.csv
+generados=1036519  aceptados=1036519  rechazados=0  missing_rate_pct=0.00  throughput_promedio_dps=16992.1  latencia_lote_p95_ms=126  
+[15:28:27] Kafka sin pendientes de procesamiento (esperó 26 s)
+[15:28:28] Lecturas en vivo eliminadas en distribuido; la base de datos vuelve al dataset histórico
+[15:28:28] T1 latencia de ingesta con acks=all · repetición 2
+Archivos: resultados/experimentos/t1/t1_acks-all_r2_resumen.csv y resultados/experimentos/t1/t1_acks-all_r2_serie.csv
+generados=997961  aceptados=997961  rechazados=0  missing_rate_pct=0.00  throughput_promedio_dps=16360.0  latencia_lote_p95_ms=158  
+[15:30:01] Kafka sin pendientes de procesamiento (esperó 27 s)
+[15:30:03] Lecturas en vivo eliminadas en distribuido; la base de datos vuelve al dataset histórico
+[15:30:03] T1 latencia de ingesta con acks=all · repetición 3
+Archivos: resultados/experimentos/t1/t1_acks-all_r3_resumen.csv y resultados/experimentos/t1/t1_acks-all_r3_serie.csv
+generados=1003670  aceptados=1003670  rechazados=0  missing_rate_pct=0.00  throughput_promedio_dps=16727.8  latencia_lote_p95_ms=37  
+[15:31:09] T1 reiniciando la ingesta con acks=1
+[15:32:08] Kafka sin pendientes de procesamiento (esperó 2 s)
+[15:32:09] Lecturas en vivo eliminadas en distribuido; la base de datos vuelve al dataset histórico
+[15:32:09] T1 latencia de ingesta con acks=1 · repetición 1
+Archivos: resultados/experimentos/t1/t1_acks-1_r1_resumen.csv y resultados/experimentos/t1/t1_acks-1_r1_serie.csv
+generados=996831  aceptados=996831  rechazados=0  missing_rate_pct=0.00  throughput_promedio_dps=16613.9  latencia_lote_p95_ms=19  
+[15:33:48] Kafka sin pendientes de procesamiento (esperó 34 s)
+[15:33:49] Lecturas en vivo eliminadas en distribuido; la base de datos vuelve al dataset histórico
+[15:33:49] T1 latencia de ingesta con acks=1 · repetición 2
+Archivos: resultados/experimentos/t1/t1_acks-1_r2_resumen.csv y resultados/experimentos/t1/t1_acks-1_r2_serie.csv
+generados=996689  aceptados=996689  rechazados=0  missing_rate_pct=0.00  throughput_promedio_dps=16339.2  latencia_lote_p95_ms=17  
+[15:35:29] Kafka sin pendientes de procesamiento (esperó 35 s)
+[15:35:30] Lecturas en vivo eliminadas en distribuido; la base de datos vuelve al dataset histórico
+[15:35:30] T1 latencia de ingesta con acks=1 · repetición 3
+Archivos: resultados/experimentos/t1/t1_acks-1_r3_resumen.csv y resultados/experimentos/t1/t1_acks-1_r3_serie.csv
+generados=993753  aceptados=993753  rechazados=0  missing_rate_pct=0.00  throughput_promedio_dps=16562.6  latencia_lote_p95_ms=15  
+[15:37:26] Deteniendo la arquitectura distribuida y levantando el monolito
+[15:38:30] Cargando el dataset escala 1 en el monolito
+Histórico cargado: 764,241 lecturas, 2020 medidores, 80 transformadores en 21138 ms
+[15:38:59] QAW-5 escala 1 · monolito · 1 calentamiento y 3 repeticiones en la misma JVM
+Análisis anual 2025 (monolito, 1 hilo): 80 transformadores, 764,241 lecturas, 119 meses-trafo críticos, 53 medidores sospechosos, 1508 ms, CPU 1510 ms, memoria pico 93 MB
+Análisis anual 2025 (monolito, 1 hilo): 80 transformadores, 764,241 lecturas, 119 meses-trafo críticos, 53 medidores sospechosos, 1028 ms, CPU 390 ms, memoria pico 93 MB
+Análisis anual 2025 (monolito, 1 hilo): 80 transformadores, 764,241 lecturas, 119 meses-trafo críticos, 53 medidores sospechosos, 1063 ms, CPU 370 ms, memoria pico 115 MB
+Análisis anual 2025 (monolito, 1 hilo): 80 transformadores, 764,241 lecturas, 119 meses-trafo críticos, 53 medidores sospechosos, 969 ms, CPU 270 ms, memoria pico 120 MB
+[15:39:07] Deteniendo el monolito y levantando la arquitectura distribuida
+[15:42:00] Cargando el dataset escala 1 en la arquitectura distribuida
+[15:42:03] Kafka sin pendientes de procesamiento (esperó 3 s)
+Histórico cargado: 764,241 lecturas, 2020 medidores, 80 transformadores en 68583 ms
+[15:43:31] Kafka sin pendientes de procesamiento (esperó 1 s)
+[15:43:41] QAW-5 escala 1 · 1 workers · esperando el registro en el Master
+[15:44:09] QAW-5 escala 1 · distribuido 1 workers · repetición 1
+Análisis anual 2025 (distribuido, 1 workers): 80 transformadores, 764,241 lecturas, 119 meses-trafo críticos, 53 medidores sospechosos, 1091 ms en el Master, 1092 ms de punta a punta
+[15:44:10] QAW-5 escala 1 · distribuido 1 workers · repetición 2
+Análisis anual 2025 (distribuido, 1 workers): 80 transformadores, 764,241 lecturas, 119 meses-trafo críticos, 53 medidores sospechosos, 1277 ms en el Master, 1279 ms de punta a punta
+[15:44:12] QAW-5 escala 1 · distribuido 1 workers · repetición 3
+Análisis anual 2025 (distribuido, 1 workers): 80 transformadores, 764,241 lecturas, 119 meses-trafo críticos, 53 medidores sospechosos, 1082 ms en el Master, 1084 ms de punta a punta
+[15:44:16] QAW-5 escala 1 · 2 workers · esperando el registro en el Master
+[15:44:44] QAW-5 escala 1 · distribuido 2 workers · repetición 1
+Análisis anual 2025 (distribuido, 2 workers): 80 transformadores, 764,241 lecturas, 119 meses-trafo críticos, 53 medidores sospechosos, 903 ms en el Master, 905 ms de punta a punta
+[15:44:45] QAW-5 escala 1 · distribuido 2 workers · repetición 2
+Análisis anual 2025 (distribuido, 2 workers): 80 transformadores, 764,241 lecturas, 119 meses-trafo críticos, 53 medidores sospechosos, 861 ms en el Master, 863 ms de punta a punta
+[15:44:46] QAW-5 escala 1 · distribuido 2 workers · repetición 3
+Análisis anual 2025 (distribuido, 2 workers): 80 transformadores, 764,241 lecturas, 119 meses-trafo críticos, 53 medidores sospechosos, 846 ms en el Master, 848 ms de punta a punta
+[15:44:51] QAW-5 escala 1 · 4 workers · esperando el registro en el Master
+[15:45:18] QAW-5 escala 1 · distribuido 4 workers · repetición 1
+Análisis anual 2025 (distribuido, 4 workers): 80 transformadores, 764,241 lecturas, 119 meses-trafo críticos, 53 medidores sospechosos, 644 ms en el Master, 647 ms de punta a punta
+[15:45:19] QAW-5 escala 1 · distribuido 4 workers · repetición 2
+Análisis anual 2025 (distribuido, 4 workers): 80 transformadores, 764,241 lecturas, 119 meses-trafo críticos, 53 medidores sospechosos, 775 ms en el Master, 778 ms de punta a punta
+[15:45:20] QAW-5 escala 1 · distribuido 4 workers · repetición 3
+Análisis anual 2025 (distribuido, 4 workers): 80 transformadores, 764,241 lecturas, 119 meses-trafo críticos, 53 medidores sospechosos, 555 ms en el Master, 557 ms de punta a punta
+[15:45:32] Deteniendo la arquitectura distribuida y levantando el monolito
+[15:46:20] Cargando el dataset escala 5 en el monolito
+Histórico cargado: 3,586,926 lecturas, 9777 medidores, 80 transformadores en 141659 ms
+[15:49:01] QAW-5 escala 5 · monolito · 1 calentamiento y 3 repeticiones en la misma JVM
+Análisis anual 2025 (monolito, 1 hilo): 80 transformadores, 3,586,926 lecturas, 90 meses-trafo críticos, 253 medidores sospechosos, 7360 ms, CPU 2910 ms, memoria pico 100 MB
+Análisis anual 2025 (monolito, 1 hilo): 80 transformadores, 3,586,926 lecturas, 90 meses-trafo críticos, 253 medidores sospechosos, 5654 ms, CPU 1420 ms, memoria pico 105 MB
+Análisis anual 2025 (monolito, 1 hilo): 80 transformadores, 3,586,926 lecturas, 90 meses-trafo críticos, 253 medidores sospechosos, 5964 ms, CPU 1370 ms, memoria pico 110 MB
+Análisis anual 2025 (monolito, 1 hilo): 80 transformadores, 3,586,926 lecturas, 90 meses-trafo críticos, 253 medidores sospechosos, 5606 ms, CPU 1310 ms, memoria pico 115 MB
+[15:50:00] Deteniendo el monolito y levantando la arquitectura distribuida
+[15:52:36] Cargando el dataset escala 5 en la arquitectura distribuida
+[15:52:39] Kafka sin pendientes de procesamiento (esperó 3 s)
+Histórico cargado: 3,586,926 lecturas, 9777 medidores, 80 transformadores en 473210 ms
+[16:01:42] Kafka sin pendientes de procesamiento (esperó 2 s)
+[16:02:17] QAW-5 escala 5 · 1 workers · esperando el registro en el Master
+[16:03:17] QAW-5 escala 5 · distribuido 1 workers · repetición 1
+Análisis anual 2025 (distribuido, 1 workers): 80 transformadores, 3,586,926 lecturas, 90 meses-trafo críticos, 253 medidores sospechosos, 6772 ms en el Master, 6774 ms de punta a punta
+[16:03:24] QAW-5 escala 5 · distribuido 1 workers · repetición 2
+Análisis anual 2025 (distribuido, 1 workers): 80 transformadores, 3,586,926 lecturas, 90 meses-trafo críticos, 253 medidores sospechosos, 6411 ms en el Master, 6416 ms de punta a punta
+[16:03:31] QAW-5 escala 5 · distribuido 1 workers · repetición 3
+Análisis anual 2025 (distribuido, 1 workers): 80 transformadores, 3,586,926 lecturas, 90 meses-trafo críticos, 253 medidores sospechosos, 6613 ms en el Master, 6617 ms de punta a punta
+[16:03:45] QAW-5 escala 5 · 2 workers · esperando el registro en el Master
+[16:04:19] QAW-5 escala 5 · distribuido 2 workers · repetición 1
+Análisis anual 2025 (distribuido, 2 workers): 80 transformadores, 3,586,926 lecturas, 90 meses-trafo críticos, 253 medidores sospechosos, 3773 ms en el Master, 3776 ms de punta a punta
+[16:04:23] QAW-5 escala 5 · distribuido 2 workers · repetición 2
+Análisis anual 2025 (distribuido, 2 workers): 80 transformadores, 3,586,926 lecturas, 90 meses-trafo críticos, 253 medidores sospechosos, 3544 ms en el Master, 3547 ms de punta a punta
+[16:04:27] QAW-5 escala 5 · distribuido 2 workers · repetición 3
+Análisis anual 2025 (distribuido, 2 workers): 80 transformadores, 3,586,926 lecturas, 90 meses-trafo críticos, 253 medidores sospechosos, 3708 ms en el Master, 3710 ms de punta a punta
+[16:04:38] QAW-5 escala 5 · 4 workers · esperando el registro en el Master
+[16:05:10] QAW-5 escala 5 · distribuido 4 workers · repetición 1
+Análisis anual 2025 (distribuido, 4 workers): 80 transformadores, 3,586,926 lecturas, 90 meses-trafo críticos, 253 medidores sospechosos, 2168 ms en el Master, 2170 ms de punta a punta
+[16:05:13] QAW-5 escala 5 · distribuido 4 workers · repetición 2
+Análisis anual 2025 (distribuido, 4 workers): 80 transformadores, 3,586,926 lecturas, 90 meses-trafo críticos, 253 medidores sospechosos, 2410 ms en el Master, 2412 ms de punta a punta
+[16:05:15] QAW-5 escala 5 · distribuido 4 workers · repetición 3
+Análisis anual 2025 (distribuido, 4 workers): 80 transformadores, 3,586,926 lecturas, 90 meses-trafo críticos, 253 medidores sospechosos, 3147 ms en el Master, 3153 ms de punta a punta
+[16:05:39] Deteniendo la arquitectura distribuida y levantando el monolito
+[16:06:31] Cargando el dataset escala 10 en el monolito
+Histórico cargado: 6,831,608 lecturas, 18694 medidores, 80 transformadores en 382834 ms
+[16:13:58] QAW-5 escala 10 · monolito · 1 calentamiento y 3 repeticiones en la misma JVM
+Análisis anual 2025 (monolito, 1 hilo): 80 transformadores, 6,831,608 lecturas, 83 meses-trafo críticos, 615 medidores sospechosos, 17443 ms, CPU 4780 ms, memoria pico 105 MB
+Análisis anual 2025 (monolito, 1 hilo): 80 transformadores, 6,831,608 lecturas, 83 meses-trafo críticos, 615 medidores sospechosos, 16086 ms, CPU 2900 ms, memoria pico 114 MB
+Análisis anual 2025 (monolito, 1 hilo): 80 transformadores, 6,831,608 lecturas, 83 meses-trafo críticos, 615 medidores sospechosos, 27491 ms, CPU 2970 ms, memoria pico 123 MB
+Análisis anual 2025 (monolito, 1 hilo): 80 transformadores, 6,831,608 lecturas, 83 meses-trafo críticos, 615 medidores sospechosos, 13305 ms, CPU 2810 ms, memoria pico 132 MB
+[16:15:16] Deteniendo el monolito y levantando la arquitectura distribuida
+[16:19:33] Cargando el dataset escala 10 en la arquitectura distribuida
+[16:19:42] Kafka sin pendientes de procesamiento (esperó 9 s)
+Histórico cargado: 6,831,608 lecturas, 18694 medidores, 80 transformadores en 1026482 ms
+[16:37:19] Kafka sin pendientes de procesamiento (esperó 2 s)
+[16:37:22] QAW-5 escala 10 · 1 workers · esperando el registro en el Master
+[17:24:01] Repetición de QAW-4a con Cache-Aside y de QAW-5 con índice cubriente
+[17:24:01] Deteniendo el monolito y levantando la arquitectura distribuida
+[17:57:16] Repetición de QAW-4a con Cache-Aside y de QAW-5 con índice cubriente
+[17:57:16] Deteniendo el monolito y levantando la arquitectura distribuida
+[17:58:12] Cargando el dataset escala 1 en la arquitectura distribuida
+[17:58:15] Kafka sin pendientes de procesamiento (esperó 3 s)
+Histórico cargado: 764,241 lecturas, 2020 medidores, 80 transformadores en 52197 ms
+[17:59:07] Índice cubriente y estadísticas de lecturas en distribuido
+[17:59:32] Réplica al día con la primaria
+[17:59:52] Keycloak entrega tokens
+[17:59:52] QAW-4a API externa: 200 solicitudes/s mixtas y ráfaga de un cliente · repetición 1
+API: mixta/sin-token/401=800 mixta/token-invalido/401=800 mixta/valida-ciudadana/200=3200 mixta/valida-regulador/200=3200 rafaga/rafaga-regulador/200=2099 rafaga/rafaga-regulador/429=2901 | mixta 200 p50=1 ms p95=23 ms | rafaga 200 p50=0 ms p95=2 ms
+{"cacheAciertos":8498,"cacheFallos":1,"servicio":"api-calidad","rechazadas":4501,"version":"v1"}[18:01:26] QAW-4a API externa: 200 solicitudes/s mixtas y ráfaga de un cliente · repetición 2
+API: mixta/sin-token/401=800 mixta/token-invalido/401=800 mixta/valida-ciudadana/200=3200 mixta/valida-regulador/200=3200 rafaga/rafaga-regulador/200=2099 rafaga/rafaga-regulador/429=2901 | mixta 200 p50=1 ms p95=3 ms | rafaga 200 p50=0 ms p95=4 ms
+{"cacheAciertos":16997,"cacheFallos":1,"servicio":"api-calidad","rechazadas":9002,"version":"v1"}[18:02:59] QAW-4a API externa: 200 solicitudes/s mixtas y ráfaga de un cliente · repetición 3
+API: mixta/sin-token/401=800 mixta/token-invalido/401=800 mixta/valida-ciudadana/200=3200 mixta/valida-regulador/200=3200 rafaga/rafaga-regulador/200=2099 rafaga/rafaga-regulador/429=2901 | mixta 200 p50=1 ms p95=5 ms | rafaga 200 p50=0 ms p95=2 ms
+{"cacheAciertos":25496,"cacheFallos":1,"servicio":"api-calidad","rechazadas":13503,"version":"v1"}[18:04:34] Deteniendo la arquitectura distribuida y levantando el monolito
+[18:04:56] Cargando el dataset escala 1 en el monolito
+[18:06:46] Índice cubriente y estadísticas de lecturas en monolito
+[18:06:49] QAW-5 escala 1 · monolito · 1 calentamiento y 3 repeticiones en la misma JVM
+Análisis anual 2025 (monolito, 1 hilo): 80 transformadores, 6,831,608 lecturas, 83 meses-trafo críticos, 615 medidores sospechosos, 14718 ms, CPU 7170 ms, memoria pico 146 MB
+Análisis anual 2025 (monolito, 1 hilo): 80 transformadores, 6,831,608 lecturas, 83 meses-trafo críticos, 615 medidores sospechosos, 8026 ms, CPU 2580 ms, memoria pico 156 MB
+Análisis anual 2025 (monolito, 1 hilo): 80 transformadores, 6,831,608 lecturas, 83 meses-trafo críticos, 615 medidores sospechosos, 8254 ms, CPU 2730 ms, memoria pico 165 MB
+Análisis anual 2025 (monolito, 1 hilo): 80 transformadores, 6,831,608 lecturas, 83 meses-trafo críticos, 615 medidores sospechosos, 9411 ms, CPU 2910 ms, memoria pico 174 MB
+[18:07:33] Deteniendo el monolito y levantando la arquitectura distribuida
+[18:10:14] Cargando el dataset escala 1 en la arquitectura distribuida
+[18:10:22] Kafka sin pendientes de procesamiento (esperó 8 s)
+Histórico cargado: 764,241 lecturas, 2020 medidores, 80 transformadores en 66777 ms
+[18:11:30] Índice cubriente y estadísticas de lecturas en distribuido
+[18:11:34] Réplica al día con la primaria
+[18:11:54] Kafka sin pendientes de procesamiento (esperó 2 s)
+[18:12:03] QAW-5 escala 1 · 1 workers · esperando el registro en el Master
+[18:12:30] QAW-5 escala 1 · distribuido 1 workers · repetición 1
+Análisis anual 2025 (distribuido, 1 workers): 80 transformadores, 764,241 lecturas, 119 meses-trafo críticos, 53 medidores sospechosos, 955 ms en el Master, 957 ms de punta a punta
+[18:12:32] QAW-5 escala 1 · distribuido 1 workers · repetición 2
+Análisis anual 2025 (distribuido, 1 workers): 80 transformadores, 764,241 lecturas, 119 meses-trafo críticos, 53 medidores sospechosos, 980 ms en el Master, 982 ms de punta a punta
+[18:12:33] QAW-5 escala 1 · distribuido 1 workers · repetición 3
+Análisis anual 2025 (distribuido, 1 workers): 80 transformadores, 764,241 lecturas, 119 meses-trafo críticos, 53 medidores sospechosos, 887 ms en el Master, 891 ms de punta a punta
+[18:12:38] QAW-5 escala 1 · 2 workers · esperando el registro en el Master
+[18:13:05] QAW-5 escala 1 · distribuido 2 workers · repetición 1
+Análisis anual 2025 (distribuido, 2 workers): 80 transformadores, 764,241 lecturas, 119 meses-trafo críticos, 53 medidores sospechosos, 749 ms en el Master, 751 ms de punta a punta
+[18:13:06] QAW-5 escala 1 · distribuido 2 workers · repetición 2
+Análisis anual 2025 (distribuido, 2 workers): 80 transformadores, 764,241 lecturas, 119 meses-trafo críticos, 53 medidores sospechosos, 932 ms en el Master, 935 ms de punta a punta
+[18:13:07] QAW-5 escala 1 · distribuido 2 workers · repetición 3
+Análisis anual 2025 (distribuido, 2 workers): 80 transformadores, 764,241 lecturas, 119 meses-trafo críticos, 53 medidores sospechosos, 803 ms en el Master, 805 ms de punta a punta
+[18:13:13] QAW-5 escala 1 · 4 workers · esperando el registro en el Master
+[18:13:41] QAW-5 escala 1 · distribuido 4 workers · repetición 1
+Análisis anual 2025 (distribuido, 4 workers): 80 transformadores, 764,241 lecturas, 119 meses-trafo críticos, 53 medidores sospechosos, 689 ms en el Master, 692 ms de punta a punta
+[18:13:42] QAW-5 escala 1 · distribuido 4 workers · repetición 2
+Análisis anual 2025 (distribuido, 4 workers): 80 transformadores, 764,241 lecturas, 119 meses-trafo críticos, 53 medidores sospechosos, 692 ms en el Master, 695 ms de punta a punta
+[18:13:43] QAW-5 escala 1 · distribuido 4 workers · repetición 3
+Análisis anual 2025 (distribuido, 4 workers): 80 transformadores, 764,241 lecturas, 119 meses-trafo críticos, 53 medidores sospechosos, 581 ms en el Master, 584 ms de punta a punta
+[18:13:48] Deteniendo la arquitectura distribuida y levantando el monolito
+[18:14:23] Cargando el dataset escala 5 en el monolito
+Histórico cargado: 3,586,926 lecturas, 9777 medidores, 80 transformadores en 183580 ms
+[18:17:56] Índice cubriente y estadísticas de lecturas en monolito
+[18:17:58] QAW-5 escala 5 · monolito · 1 calentamiento y 3 repeticiones en la misma JVM
+Análisis anual 2025 (monolito, 1 hilo): 80 transformadores, 3,586,926 lecturas, 90 meses-trafo críticos, 253 medidores sospechosos, 11774 ms, CPU 3310 ms, memoria pico 100 MB
+Análisis anual 2025 (monolito, 1 hilo): 80 transformadores, 3,586,926 lecturas, 90 meses-trafo críticos, 253 medidores sospechosos, 11758 ms, CPU 1740 ms, memoria pico 105 MB
+Análisis anual 2025 (monolito, 1 hilo): 80 transformadores, 3,586,926 lecturas, 90 meses-trafo críticos, 253 medidores sospechosos, 5247 ms, CPU 1670 ms, memoria pico 110 MB
+Análisis anual 2025 (monolito, 1 hilo): 80 transformadores, 3,586,926 lecturas, 90 meses-trafo críticos, 253 medidores sospechosos, 5224 ms, CPU 1490 ms, memoria pico 115 MB
+[18:19:15] Deteniendo el monolito y levantando la arquitectura distribuida
+[18:21:06] Cargando el dataset escala 5 en la arquitectura distribuida
+[18:21:15] Kafka sin pendientes de procesamiento (esperó 9 s)
+Histórico cargado: 3,586,926 lecturas, 9777 medidores, 80 transformadores en 590629 ms
+[18:31:06] Índice cubriente y estadísticas de lecturas en distribuido
+[18:31:37] Réplica al día con la primaria
+[18:32:18] Kafka sin pendientes de procesamiento (esperó 23 s)
+[18:32:22] QAW-5 escala 5 · 1 workers · esperando el registro en el Master
+[18:33:10] QAW-5 escala 5 · distribuido 1 workers · repetición 1
+Análisis anual 2025 (distribuido, 1 workers): 80 transformadores, 3,586,926 lecturas, 90 meses-trafo críticos, 253 medidores sospechosos, 4612 ms en el Master, 4615 ms de punta a punta
+[18:33:15] QAW-5 escala 5 · distribuido 1 workers · repetición 2
+Análisis anual 2025 (distribuido, 1 workers): 80 transformadores, 3,586,926 lecturas, 90 meses-trafo críticos, 253 medidores sospechosos, 5228 ms en el Master, 5231 ms de punta a punta
+[18:33:20] QAW-5 escala 5 · distribuido 1 workers · repetición 3
+Análisis anual 2025 (distribuido, 1 workers): 80 transformadores, 3,586,926 lecturas, 90 meses-trafo críticos, 253 medidores sospechosos, 5100 ms en el Master, 5103 ms de punta a punta
+[18:33:30] QAW-5 escala 5 · 2 workers · esperando el registro en el Master
+[18:34:03] QAW-5 escala 5 · distribuido 2 workers · repetición 1
+Análisis anual 2025 (distribuido, 2 workers): 80 transformadores, 3,586,926 lecturas, 90 meses-trafo críticos, 253 medidores sospechosos, 3207 ms en el Master, 3214 ms de punta a punta
+[18:34:07] QAW-5 escala 5 · distribuido 2 workers · repetición 2
+Análisis anual 2025 (distribuido, 2 workers): 80 transformadores, 3,586,926 lecturas, 90 meses-trafo críticos, 253 medidores sospechosos, 3053 ms en el Master, 3075 ms de punta a punta
+[18:34:10] QAW-5 escala 5 · distribuido 2 workers · repetición 3
+Análisis anual 2025 (distribuido, 2 workers): 80 transformadores, 3,586,926 lecturas, 90 meses-trafo críticos, 253 medidores sospechosos, 2980 ms en el Master, 2984 ms de punta a punta
+[18:34:19] QAW-5 escala 5 · 4 workers · esperando el registro en el Master
+[18:34:49] QAW-5 escala 5 · distribuido 4 workers · repetición 1
+Análisis anual 2025 (distribuido, 4 workers): 80 transformadores, 3,586,926 lecturas, 90 meses-trafo críticos, 253 medidores sospechosos, 1743 ms en el Master, 1745 ms de punta a punta
+[18:34:51] QAW-5 escala 5 · distribuido 4 workers · repetición 2
+Análisis anual 2025 (distribuido, 4 workers): 80 transformadores, 3,586,926 lecturas, 90 meses-trafo críticos, 253 medidores sospechosos, 1821 ms en el Master, 1824 ms de punta a punta
+[18:34:53] QAW-5 escala 5 · distribuido 4 workers · repetición 3
+Análisis anual 2025 (distribuido, 4 workers): 80 transformadores, 3,586,926 lecturas, 90 meses-trafo críticos, 253 medidores sospechosos, 1716 ms en el Master, 1719 ms de punta a punta
+[18:35:00] Deteniendo la arquitectura distribuida y levantando el monolito
+[18:38:01] Cargando el dataset escala 10 en el monolito
+Histórico cargado: 6,831,608 lecturas, 18694 medidores, 80 transformadores en 434468 ms
+[18:46:26] Índice cubriente y estadísticas de lecturas en monolito
+[18:46:28] QAW-5 escala 10 · monolito · 1 calentamiento y 3 repeticiones en la misma JVM
+Análisis anual 2025 (monolito, 1 hilo): 80 transformadores, 6,831,608 lecturas, 83 meses-trafo críticos, 615 medidores sospechosos, 11661 ms, CPU 4590 ms, memoria pico 105 MB
+Análisis anual 2025 (monolito, 1 hilo): 80 transformadores, 6,831,608 lecturas, 83 meses-trafo críticos, 615 medidores sospechosos, 9388 ms, CPU 2810 ms, memoria pico 114 MB
+Análisis anual 2025 (monolito, 1 hilo): 80 transformadores, 6,831,608 lecturas, 83 meses-trafo críticos, 615 medidores sospechosos, 12722 ms, CPU 3100 ms, memoria pico 123 MB
+Análisis anual 2025 (monolito, 1 hilo): 80 transformadores, 6,831,608 lecturas, 83 meses-trafo críticos, 615 medidores sospechosos, 60204 ms, CPU 3160 ms, memoria pico 132 MB
+[18:48:37] Deteniendo el monolito y levantando la arquitectura distribuida
+[20:08:24] Cargando el dataset escala 10 en la arquitectura distribuida
+[20:08:24] Kafka sin pendientes de procesamiento (esperó 0 s)
+[20:08:37] Índice cubriente y estadísticas de lecturas en distribuido

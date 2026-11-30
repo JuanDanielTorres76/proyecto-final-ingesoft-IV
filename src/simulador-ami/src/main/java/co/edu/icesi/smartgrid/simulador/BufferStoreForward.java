@@ -10,14 +10,17 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.TreeMap;
+import java.util.concurrent.ConcurrentSkipListMap;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.stream.Stream;
 
 public final class BufferStoreForward {
 
     private final Path carpeta;
-    private final TreeMap<Long, Datagrama[]> pendientes = new TreeMap<>();
-    private long siguienteSecuencia = 1;
+    private final ConcurrentSkipListMap<Long, Datagrama[]> pendientes = new ConcurrentSkipListMap<>();
+    private final AtomicLong siguienteSecuencia = new AtomicLong(1);
+    private final AtomicInteger datagramas = new AtomicInteger();
 
     public BufferStoreForward(Path carpeta) {
         this.carpeta = carpeta;
@@ -26,8 +29,10 @@ public final class BufferStoreForward {
             try (Stream<Path> archivos = Files.list(carpeta)) {
                 for (Path p : archivos.filter(a -> a.toString().endsWith(".lote")).toList()) {
                     long seq = Long.parseLong(p.getFileName().toString().replace(".lote", ""));
-                    pendientes.put(seq, leer(p));
-                    siguienteSecuencia = Math.max(siguienteSecuencia, seq + 1);
+                    Datagrama[] lote = leer(p);
+                    pendientes.put(seq, lote);
+                    datagramas.addAndGet(lote.length);
+                    siguienteSecuencia.accumulateAndGet(seq + 1, Math::max);
                 }
             }
         } catch (IOException e) {
@@ -36,7 +41,7 @@ public final class BufferStoreForward {
     }
 
     public long guardar(Datagrama[] lote) {
-        long seq = siguienteSecuencia++;
+        long seq = siguienteSecuencia.getAndIncrement();
         StringBuilder sb = new StringBuilder();
         for (Datagrama d : lote) {
             sb.append(d.meterId).append(';').append(d.transformerId).append(';').append(d.timestamp).append(';')
@@ -49,6 +54,7 @@ public final class BufferStoreForward {
             throw new UncheckedIOException(e);
         }
         pendientes.put(seq, lote);
+        datagramas.addAndGet(lote.length);
         return seq;
     }
 
@@ -57,7 +63,10 @@ public final class BufferStoreForward {
     }
 
     public void confirmar(long seq) {
-        pendientes.remove(seq);
+        Datagrama[] lote = pendientes.remove(seq);
+        if (lote != null) {
+            datagramas.addAndGet(-lote.length);
+        }
         try {
             Files.deleteIfExists(archivo(seq));
         } catch (IOException e) {
@@ -66,11 +75,7 @@ public final class BufferStoreForward {
     }
 
     public int datagramasPendientes() {
-        int total = 0;
-        for (Datagrama[] lote : pendientes.values()) {
-            total += lote.length;
-        }
-        return total;
+        return datagramas.get();
     }
 
     public boolean vacio() {

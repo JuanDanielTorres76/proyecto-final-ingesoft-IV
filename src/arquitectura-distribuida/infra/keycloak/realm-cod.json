@@ -2,6 +2,10 @@
   "realm": "smartgrid",
   "enabled": true,
   "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 1800,
+  "bruteForceProtected": true,
+  "failureFactor": 5,
+  "permanentLockout": true,
   "clients": [
     {
       "clientId": "regulador-creg",

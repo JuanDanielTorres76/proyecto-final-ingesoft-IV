@@ -1,0 +1,2 @@
+Sonda de latencia: modo=websocket url=ws://localhost:8081/ws duracion=80s
+Sonda: modo=websocket muestras=24 p50=113 ms p95=235 ms p99=296 ms max=296 ms

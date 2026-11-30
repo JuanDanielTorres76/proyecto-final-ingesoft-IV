@@ -7,6 +7,9 @@ spring:
     url: ${JDBC_URL:jdbc:postgresql://localhost:5435/smartgrid}
     username: smartgrid
     password: smartgrid
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 2000
   kafka:
     bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:29092,localhost:29093,localhost:29094}
     producer:
@@ -20,3 +23,4 @@ spring:
           jwk-set-uri: ${JWK_SET_URI:http://localhost:8180/realms/smartgrid/protocol/openid-connect/certs}
 smartgrid:
   solicitudes-por-segundo-por-cliente: ${LIMITE_TASA:100}
+  cache-calidad-segundos: ${CACHE_CALIDAD_SEGUNDOS:300}

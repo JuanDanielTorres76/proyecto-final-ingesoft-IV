@@ -19,11 +19,21 @@ public final class MonolitoAMI {
             bd.ejecutarScript("/esquema.sql");
             switch (op.comando()) {
                 case "cargar-historico" -> cargarHistorico(bd, op);
-                case "analisis-anual" -> AnalisisAnualMonolitico.ejecutar(bd, op.entero("anio"), op.decimal("umbral-critico"), Path.of(op.texto("salida")));
+                case "analisis-anual" -> analisisAnual(bd, op);
                 case "servidor" -> servidor(op, bd);
                 default -> throw new IllegalArgumentException("Comando desconocido: " + op.comando()
                         + ". Use servidor, cargar-historico o analisis-anual");
             }
+        }
+    }
+
+    private static void analisisAnual(BaseDatos bd, Opciones op) throws Exception {
+        Path salida = Path.of(op.texto("salida"));
+        if (Boolean.parseBoolean(op.texto("calentar"))) {
+            AnalisisAnualMonolitico.ejecutar(bd, op.entero("anio"), op.decimal("umbral-critico"), salida.resolve("calentamiento"));
+        }
+        for (int i = 0; i < op.entero("repeticiones"); i++) {
+            AnalisisAnualMonolitico.ejecutar(bd, op.entero("anio"), op.decimal("umbral-critico"), salida);
         }
     }
 

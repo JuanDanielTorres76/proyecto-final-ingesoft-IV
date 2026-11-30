@@ -19,6 +19,8 @@ public final class Opciones {
         valores.put("anio", "2025");
         valores.put("umbral-critico", "7.0");
         valores.put("salida", "resultados");
+        valores.put("repeticiones", "1");
+        valores.put("calentar", "false");
     }
 
     public static Opciones desdeArgumentos(String[] args) {

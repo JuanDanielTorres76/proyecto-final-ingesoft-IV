@@ -8,12 +8,13 @@ Arquitectura distribuida, patrones y simulación para la operación, telemetría
 
 | Carpeta | Contenido |
 |---|---|
-| `docs/` | Informe de arquitectura (PDF) y registro de prompts de IA |
+| `docs/` | Informe de arquitectura (PDF y Word), registro de prompts de IA (Anexo IAG), matriz de drivers, escenarios QAW y fichas de patrones |
 | `docs/diagramas/` | Diagramas UML 2.5 exportados en alta resolución |
 | `model/` | Archivo fuente de Visual Paradigm (`.vpp`) |
 | `src/monolito-base/` | Implementación monolítica de línea base |
 | `src/arquitectura-distribuida/` | Implementación distribuida refinada con patrones |
 | `src/simulador-ami/` | Simulador concurrente de medidores, macromedidores y terminales de campo |
+| `resultados/experimentos/` | Resultados de la batería experimental (CSV, bitácora y gráficas) |
 | `datos/` | Dataset anual simulado (no se versiona) |
 
 ## Requisitos
@@ -103,8 +104,8 @@ java -jar build/jars/analitica-master.jar cargar-historico
 | Servicio | Acceso |
 |---|---|
 | Ingesta ICE | `IngestaAMI:tcp -h localhost -p 10001:tcp -h localhost -p 10002` |
-| Dashboard del COD | http://localhost:8081 (consola de pérdidas en `/perdidas.html`) |
-| API de calidad | http://localhost:8082/v1 (token de Keycloak) |
+| Dashboard del COD | http://localhost:8081/?operador=op03 (consola de pérdidas en `/perdidas.html`) |
+| API de calidad | http://localhost:8082/v1 (token de Keycloak; `/v1/estado` muestra rechazos y aciertos de la caché) |
 | Keycloak | http://localhost:8180 (admin / admin) |
 | Master de analítica | `ConsultaPerdidas:tcp -h localhost -p 10200` |
 | Base de datos primaria / réplica | localhost:5434 / localhost:5435 |
@@ -128,3 +129,51 @@ Consulta externa con token:
 TOKEN=$(curl -s -d grant_type=client_credentials -d client_id=regulador-creg -d client_secret=regulador-secreto http://localhost:8180/realms/smartgrid/protocol/openid-connect/token | python3 -c "import sys,json;print(json.load(sys.stdin)['access_token'])")
 curl -H "Authorization: Bearer $TOKEN" http://localhost:8082/v1/calidad/C03
 ```
+
+## Validación experimental
+
+Requisitos: las dos composiciones construidas (`gradle build` y las imágenes de Docker), Python 3 con `numpy`, `pandas`, `openpyxl` y `matplotlib`, y `nc`.
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install numpy pandas openpyxl matplotlib
+chmod +x src/simulador-ami/experimentos/ejecutar.sh
+./src/simulador-ami/experimentos/ejecutar.sh qaw1 monolito
+./src/simulador-ami/experimentos/ejecutar.sh tiempo-real
+./src/simulador-ami/experimentos/ejecutar.sh qaw5
+./src/simulador-ami/experimentos/ejecutar.sh todo
+./src/simulador-ami/experimentos/ejecutar.sh faltante
+.venv/bin/python3 src/simulador-ami/experimentos/graficas.py resultados/experimentos
+```
+
+| Prueba | Qué mide | Configuraciones |
+|---|---|---|
+| QAW-1 | Throughput y latencia p95 de ingesta | Rampa 2.000 a 64.000 datagramas/s |
+| QAW-2 | Missing Rate ante fallas | Red caída 30 s con y sin Reliable Messaging, caída del proceso o de un worker |
+| QAW-3 | Latencia medidor → pantalla del operador | Polling del monolito vs WebSocket del COD, carga base y alta |
+| QAW-5 | Tiempo del balance anual y speedup | Escalas ×1, ×5 y ×10 del dataset, monolito vs 1, 2 y 4 workers |
+| T6 | Latencia al operador con el análisis anual en paralelo | Con y sin análisis, en ambas arquitecturas |
+| QAW-4a | Respuestas y latencia de la API externa | 200 solicitudes/s mixtas (válidas, sin token, token alterado) y ráfaga de 250/s de un cliente |
+| T1 | Costo en latencia de la entrega garantizada | Ingesta con acks=all frente a acks=1 |
+
+Variables: `REPETICIONES` (3), `MEDIDORES` (20000), `RAMPA` ("2000,4000,8000,16000,32000,64000"), `ESCALAS` ("1 5 10"), `WORKERS` ("1 2 4"). Resultados en `resultados/experimentos/` y gráficas en `resultados/experimentos/graficas/`.
+
+Antes de medir QAW-5, el script crea el índice cubriente `ix_lecturas_trafo_cubre` y ejecuta `VACUUM (ANALYZE)` sobre las lecturas, y espera a que la réplica alcance a la primaria. El modo `faltante` repite solo QAW-4a y QAW-5.
+
+La API de calidad aplica Cache-Aside sobre los índices por circuito y año (`ConsultaCalidadCache`, 5 minutos, variable `CACHE_CALIDAD_SEGUNDOS`) y responde 503 con `Retry-After` cuando no consigue conexión a la réplica en 2 s (`ManejadorErrores`).
+
+## Demo
+
+```bash
+./src/simulador-ami/experimentos/demo.sh preparar
+./src/simulador-ami/experimentos/demo.sh corte
+./src/simulador-ami/experimentos/demo.sh worker
+./src/simulador-ami/experimentos/demo.sh api
+```
+
+| Paso | Qué muestra |
+|---|---|
+| `preparar` | Levanta la arquitectura distribuida, carga el dataset si hace falta y espera a Keycloak |
+| `corte` | Last Gasp en el circuito C03: el mapa del operador op03 lo recibe por WebSocket sin recargar |
+| `worker` | Se detiene un nodo de procesamiento en plena carga y al final los aceptados coinciden con las filas en la base de datos |
+| `api` | 401 sin token o con token alterado, 200 con token válido, 429 ante una ráfaga y aciertos de la caché |
+

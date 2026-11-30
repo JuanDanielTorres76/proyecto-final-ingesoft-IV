@@ -1,0 +1,1 @@
+modo=polling muestras=22 p50=914 ms p95=1721 ms p99=1726 ms max=1726 ms

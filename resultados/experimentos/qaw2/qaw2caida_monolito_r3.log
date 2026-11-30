@@ -1,0 +1,21 @@
+Simulador AMI: escenario=NORMAL dispositivos=20080 concentradores=80 confiable=false duracion=90s endpoint=IngestaAMI:tcp -h localhost -p 10000
+  generados=9757 aceptados=9757 perdidos=0 pendientes=0 reintentos=0 success=100.00% missing=0.00% p95=456ms
+  generados=19576 aceptados=19358 perdidos=0 pendientes=0 reintentos=0 success=98.89% missing=1.11% p95=49ms
+  generados=29821 aceptados=29731 perdidos=0 pendientes=0 reintentos=0 success=99.70% missing=0.30% p95=59ms
+  generados=39785 aceptados=39577 perdidos=0 pendientes=0 reintentos=0 success=99.48% missing=0.52% p95=61ms
+  generados=49690 aceptados=49690 perdidos=0 pendientes=0 reintentos=0 success=100.00% missing=0.00% p95=58ms
+  generados=59573 aceptados=49892 perdidos=9681 pendientes=0 reintentos=0 success=83.75% missing=16.25% p95=58ms
+  generados=69852 aceptados=49892 perdidos=19960 pendientes=0 reintentos=0 success=71.43% missing=28.57% p95=58ms
+  generados=79967 aceptados=49892 perdidos=30075 pendientes=0 reintentos=0 success=62.39% missing=37.61% p95=58ms
+  generados=90171 aceptados=49892 perdidos=40279 pendientes=0 reintentos=0 success=55.33% missing=44.67% p95=58ms
+  generados=100310 aceptados=49892 perdidos=50418 pendientes=0 reintentos=0 success=49.74% missing=50.26% p95=58ms
+  generados=110530 aceptados=49892 perdidos=60638 pendientes=0 reintentos=0 success=45.14% missing=54.86% p95=58ms
+  generados=119876 aceptados=54106 perdidos=65770 pendientes=0 reintentos=0 success=45.13% missing=54.87% p95=57ms
+  generados=130415 aceptados=64645 perdidos=65770 pendientes=0 reintentos=0 success=49.57% missing=50.43% p95=57ms
+  generados=140299 aceptados=74353 perdidos=65770 pendientes=0 reintentos=0 success=53.00% missing=47.00% p95=55ms
+  generados=150449 aceptados=84679 perdidos=65770 pendientes=0 reintentos=0 success=56.28% missing=43.72% p95=57ms
+  generados=160323 aceptados=94553 perdidos=65770 pendientes=0 reintentos=0 success=58.98% missing=41.02% p95=56ms
+  generados=170398 aceptados=104628 perdidos=65770 pendientes=0 reintentos=0 success=61.40% missing=38.60% p95=56ms
+  generados=180374 aceptados=114604 perdidos=65770 pendientes=0 reintentos=0 success=63.54% missing=36.46% p95=56ms
+Resultado: generados=180374 aceptados=114604 perdidos=65770 pendientes=0 reintentos=0 success=63.54% missing=36.46% p95=56ms
+Archivos: resultados/experimentos/qaw2/qaw2caida_monolito_r3_resumen.csv y resultados/experimentos/qaw2/qaw2caida_monolito_r3_serie.csv

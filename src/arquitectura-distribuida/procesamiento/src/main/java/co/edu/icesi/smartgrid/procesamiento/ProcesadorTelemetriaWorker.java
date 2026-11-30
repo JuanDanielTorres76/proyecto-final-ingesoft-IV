@@ -43,6 +43,14 @@ public final class ProcesadorTelemetriaWorker implements Runnable {
     private final String nombre;
     private final LongAdder procesados = new LongAdder();
     private final LongAdder cambios = new LongAdder();
+    private final LongAdder polls = new LongAdder();
+    private final LongAdder registrosVentana = new LongAdder();
+    private final LongAdder msPoll = new LongAdder();
+    private final LongAdder msPersistir = new LongAdder();
+    private final LongAdder msPublicar = new LongAdder();
+    private final LongAdder msFlush = new LongAdder();
+    private final LongAdder msCommit = new LongAdder();
+    private final java.util.concurrent.atomic.AtomicLong edadMaxMs = new java.util.concurrent.atomic.AtomicLong();
     private volatile boolean activo = true;
 
     public ProcesadorTelemetriaWorker(String kafka, PoolConexiones bd) throws IOException, SQLException {
@@ -75,13 +83,21 @@ public final class ProcesadorTelemetriaWorker implements Runnable {
         try {
             consumidor.subscribe(List.of(TOPICO_TELEMETRIA, TOPICO_REPORTES));
             while (activo) {
+                long t0 = System.nanoTime();
                 ConsumerRecords<String, String> registros = consumidor.poll(Duration.ofMillis(500));
                 if (registros.isEmpty()) {
                     continue;
                 }
+                long t1 = System.nanoTime();
+                msPoll.add((t1 - t0) / 1_000_000);
+                polls.increment();
                 procesar(registros);
+                long t2 = System.nanoTime();
                 productor.flush();
+                long t3 = System.nanoTime();
+                msFlush.add((t3 - t2) / 1_000_000);
                 consumidor.commitSync();
+                msCommit.add((System.nanoTime() - t3) / 1_000_000);
             }
         } catch (WakeupException e) {
             if (activo) {
@@ -109,7 +125,16 @@ public final class ProcesadorTelemetriaWorker implements Runnable {
                 dlq.enviar(r, e);
             }
         }
+        long ahora = System.currentTimeMillis();
+        for (Lectura l : lecturas) {
+            if (l.emitidoEnMs() > 0) {
+                edadMaxMs.accumulateAndGet(ahora - l.emitidoEnMs(), Math::max);
+            }
+        }
+        long p0 = System.nanoTime();
         List<Lectura> conAlarma = persistirConReintentos(lecturas, origen);
+        long p1 = System.nanoTime();
+        msPersistir.add((p1 - p0) / 1_000_000);
         alarmas.publicar(conAlarma);
         for (Lectura l : lecturas) {
             Optional<CambioEstado> cambio = agregador.aplicar(l, clasificador.clasificar(l.eventCode()));
@@ -122,6 +147,8 @@ public final class ProcesadorTelemetriaWorker implements Runnable {
             procesarReporte(r);
         }
         procesados.add(lecturas.size() + reportes.size());
+        registrosVentana.add(lecturas.size() + reportes.size());
+        msPublicar.add((System.nanoTime() - p1) / 1_000_000);
     }
 
     private List<Lectura> persistirConReintentos(List<Lectura> lecturas, List<ConsumerRecord<String, String>> origen) {
@@ -203,7 +230,12 @@ public final class ProcesadorTelemetriaWorker implements Runnable {
     }
 
     public String resumen() {
-        return String.format("[%s] procesados=%d cambios_estado=%d dlq=%d", nombre, procesados.sum(), cambios.sum(), dlq.enviados());
+        long p = polls.sumThenReset();
+        long n = Math.max(1, p);
+        return String.format("[%s] procesados=%d cambios_estado=%d dlq=%d polls_10s=%d registros_por_poll=%d ms_poll=%d ms_persistir=%d ms_publicar=%d ms_flush=%d ms_commit=%d edad_max_ms=%d",
+                nombre, procesados.sum(), cambios.sum(), dlq.enviados(), p, registrosVentana.sumThenReset() / n,
+                msPoll.sumThenReset() / n, msPersistir.sumThenReset() / n, msPublicar.sumThenReset() / n, msFlush.sumThenReset() / n, msCommit.sumThenReset() / n,
+                edadMaxMs.getAndSet(0));
     }
 
     public static void main(String[] args) throws Exception {
@@ -216,13 +248,25 @@ public final class ProcesadorTelemetriaWorker implements Runnable {
                 jdbc = args[i + 1];
             }
         }
-        PoolConexiones bd = new PoolConexiones(jdbc, "smartgrid", "smartgrid", 2);
-        ProcesadorTelemetriaWorker worker = new ProcesadorTelemetriaWorker(kafka, bd);
-        Runtime.getRuntime().addShutdownHook(new Thread(worker::detener));
+        int hilos = Integer.parseInt(System.getenv().getOrDefault("HILOS", "4"));
+        PoolConexiones bd = new PoolConexiones(jdbc, "smartgrid", "smartgrid", hilos + 1);
+        List<ProcesadorTelemetriaWorker> workers = new ArrayList<>();
+        for (int i = 0; i < hilos; i++) {
+            workers.add(new ProcesadorTelemetriaWorker(kafka, bd));
+        }
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> workers.forEach(ProcesadorTelemetriaWorker::detener)));
         java.util.concurrent.Executors.newSingleThreadScheduledExecutor().scheduleAtFixedRate(() ->
-                System.out.println(worker.resumen()), 10, 10, java.util.concurrent.TimeUnit.SECONDS);
-        System.out.printf("Worker de procesamiento %s en el consumer group 'procesamiento' (Kafka %s, BD %s)%n", worker.nombre, kafka, jdbc);
-        worker.run();
+                workers.forEach(w -> System.out.println(w.resumen())), 10, 10, java.util.concurrent.TimeUnit.SECONDS);
+        System.out.printf("Proceso de procesamiento con %d consumidores en el consumer group 'procesamiento' (Kafka %s, BD %s)%n", hilos, kafka, jdbc);
+        List<Thread> hebras = new ArrayList<>();
+        for (ProcesadorTelemetriaWorker w : workers) {
+            Thread t = new Thread(w, w.nombre);
+            t.start();
+            hebras.add(t);
+        }
+        for (Thread t : hebras) {
+            t.join();
+        }
         bd.close();
     }
 }

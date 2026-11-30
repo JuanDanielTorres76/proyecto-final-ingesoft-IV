@@ -1,0 +1,1 @@
+modo=websocket muestras=22 p50=81 ms p95=350 ms p99=384 ms max=384 ms

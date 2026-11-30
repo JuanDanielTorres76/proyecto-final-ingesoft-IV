@@ -39,7 +39,7 @@ CREATE TABLE IF NOT EXISTS lecturas (
     PRIMARY KEY (meter_id, ts)
 );
 
-CREATE INDEX IF NOT EXISTS ix_lecturas_trafo_ts ON lecturas (transformer_id, ts);
+CREATE INDEX IF NOT EXISTS ix_lecturas_trafo_cubre ON lecturas (transformer_id, ts) INCLUDE (meter_id, cumulative_kwh, event_code);
 
 CREATE TABLE IF NOT EXISTS catalogo_eventos (
     event_code INT PRIMARY KEY,

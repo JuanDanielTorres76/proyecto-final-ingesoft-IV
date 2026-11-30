@@ -21,7 +21,7 @@ public final class PoolConexiones implements AutoCloseable {
         for (int i = 0; i < tamano; i++) {
             while (true) {
                 try {
-                    conexiones.add(DriverManager.getConnection(url, usuario, clave));
+                    conexiones.add(DriverManager.getConnection(conLotes(url), usuario, clave));
                     break;
                 } catch (SQLException e) {
                     if (System.currentTimeMillis() > limite) {
@@ -77,5 +77,12 @@ public final class PoolConexiones implements AutoCloseable {
                 System.err.println(ignorada.getMessage());
             }
         }
+    }
+
+    private static String conLotes(String url) {
+        if (url.contains("reWriteBatchedInserts")) {
+            return url;
+        }
+        return url + (url.contains("?") ? "&" : "?") + "reWriteBatchedInserts=true";
     }
 }

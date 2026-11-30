@@ -1,0 +1,2 @@
+Sonda de latencia: modo=polling url=http://localhost:8080/api/estado duracion=80s
+Sonda: modo=polling muestras=22 p50=931 ms p95=1671 ms p99=1862 ms max=1862 ms

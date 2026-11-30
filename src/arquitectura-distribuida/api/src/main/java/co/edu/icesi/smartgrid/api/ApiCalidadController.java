@@ -15,14 +15,17 @@ import java.util.Map;
 public class ApiCalidadController {
 
     private final ConsultaCalidadService servicio;
+    private final ConsultaCalidadCache cache;
 
-    public ApiCalidadController(ConsultaCalidadService servicio) {
+    public ApiCalidadController(ConsultaCalidadService servicio, ConsultaCalidadCache cache) {
         this.servicio = servicio;
+        this.cache = cache;
     }
 
     @GetMapping("/estado")
     public Map<String, Object> estado() {
-        return Map.of("servicio", "api-calidad", "version", "v1", "rechazadas", AuditoriaFilter.rechazadas());
+        return Map.of("servicio", "api-calidad", "version", "v1", "rechazadas", AuditoriaFilter.rechazadas(),
+                "cacheAciertos", cache.aciertos(), "cacheFallos", cache.fallos());
     }
 
     @GetMapping("/calidad/{circuito}")
